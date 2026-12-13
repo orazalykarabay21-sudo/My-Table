@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Мой стол</title>
+<title>My Table</title>
 
 <style>
 * {
@@ -15,176 +15,150 @@
 
 body {
     font-family: 'Segoe UI', Arial, sans-serif;
-    background: #f4f6fa;
+    background: #f3f6fb;
     color: #1e293b;
 }
 
-/* Верхняя панель */
-
 header {
+    height: 76px;
     background: white;
-    padding: 20px 5%;
+    border-bottom: 1px solid #e5eaf1;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #e8edf4;
-    box-shadow: 0 3px 15px #00000005;
+    justify-content: space-between;
+    padding: 0 5%;
 }
 
 .logo {
     font-size: 27px;
     font-weight: 800;
     color: #2563eb;
-    letter-spacing: -1px;
 }
 
 .logo span {
     color: #263445;
 }
 
-.header-right {
-    color: #64748b;
-    font-size: 14px;
+.header-note {
+    font-size: 13px;
+    color: #8490a1;
 }
 
-/* Основной контейнер */
-
 .container {
-    max-width: 1150px;
-    margin: 35px auto;
+    max-width: 1120px;
+    margin: 34px auto;
     padding: 0 20px;
 }
 
 .welcome {
-    margin-bottom: 28px;
+    margin-bottom: 25px;
 }
 
 .welcome h1 {
-    font-size: 30px;
-    margin-bottom: 8px;
+    font-size: 29px;
+    margin-bottom: 7px;
 }
 
 .welcome p {
     color: #8490a1;
 }
 
-/* Карточки статистики */
-
 .stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin-bottom: 25px;
+    gap: 17px;
+    margin-bottom: 22px;
 }
 
-.stat-card {
+.stat {
     background: white;
-    padding: 25px;
-    border-radius: 16px;
     border: 1px solid #e7ebf1;
+    border-radius: 16px;
+    padding: 22px;
     box-shadow: 0 5px 20px #1e293b08;
-    transition: .2s;
-}
-
-.stat-card:hover {
-    transform: translateY(-3px);
 }
 
 .stat-icon {
-    width: 43px;
-    height: 43px;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
     background: #eaf1ff;
     color: #2563eb;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     border-radius: 12px;
-    font-size: 21px;
-    margin-bottom: 17px;
+    font-size: 20px;
+    margin-bottom: 14px;
 }
 
-.stat-card p {
+.stat small {
     color: #8490a1;
-    font-size: 14px;
 }
 
-.stat-card h2 {
-    font-size: 26px;
-    margin-top: 9px;
-    color: #1e293b;
+.stat strong {
+    display: block;
+    font-size: 25px;
+    margin-top: 8px;
+    overflow-wrap: anywhere;
 }
-
-/* Панели */
 
 .panel {
     background: white;
     border: 1px solid #e7ebf1;
-    border-radius: 17px;
-    padding: 27px;
-    margin-bottom: 24px;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 22px;
     box-shadow: 0 5px 20px #1e293b08;
 }
 
-.panel-title {
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 22px;
+.panel h2 {
+    font-size: 19px;
+    margin-bottom: 20px;
 }
-
-/* Форма */
 
 .form-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 17px;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 14px;
 }
 
 .field label {
     display: block;
+    font-size: 13px;
+    font-weight: 650;
+    color: #526176;
     margin-bottom: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    color: #475569;
 }
 
 input {
     width: 100%;
-    padding: 13px 14px;
+    padding: 13px;
     border: 1px solid #dce3ec;
     border-radius: 10px;
-    font-size: 15px;
-    background: #fafbfc;
+    background: #fafbfd;
+    font-size: 14px;
     outline: none;
-    transition: .2s;
 }
 
 input:focus {
     border-color: #3b82f6;
-    background: white;
     box-shadow: 0 0 0 3px #3b82f615;
 }
 
-/* Загрузка фото */
-
-.photo-upload {
-    margin-top: 18px;
-}
-
-.photo-label {
+.upload {
     display: block;
-    padding: 23px;
+    margin-top: 17px;
+    padding: 22px;
     border: 2px dashed #cbd5e1;
-    border-radius: 13px;
-    text-align: center;
-    cursor: pointer;
+    border-radius: 12px;
     background: #f8faff;
+    text-align: center;
     color: #2563eb;
-    transition: .2s;
+    cursor: pointer;
 }
 
-.photo-label:hover {
+.upload:hover {
     background: #eff6ff;
-    border-color: #3b82f6;
+    border-color: #60a5fa;
 }
 
 #photo {
@@ -193,31 +167,33 @@ input:focus {
 
 #preview {
     display: none;
-    width: 110px;
-    height: 110px;
+    width: 100px;
+    height: 100px;
     object-fit: cover;
     border-radius: 12px;
-    margin-top: 13px;
-    border: 1px solid #e2e8f0;
+    margin-top: 12px;
 }
-
-/* Кнопки */
 
 .actions {
     display: flex;
-    gap: 12px;
-    margin-top: 20px;
+    gap: 10px;
     flex-wrap: wrap;
+    margin-top: 18px;
 }
 
 button {
-    border: none;
+    border: 0;
     border-radius: 10px;
-    padding: 13px 20px;
+    padding: 12px 18px;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 650;
     cursor: pointer;
     transition: .2s;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: wait;
 }
 
 .primary {
@@ -227,7 +203,6 @@ button {
 
 .primary:hover {
     background: #1d4ed8;
-    transform: translateY(-1px);
 }
 
 .save {
@@ -249,29 +224,27 @@ button {
     background: #fee2e2;
 }
 
-/* Таблица */
-
 .table-wrap {
     overflow-x: auto;
 }
 
 table {
     width: 100%;
+    min-width: 690px;
     border-collapse: collapse;
-    min-width: 700px;
 }
 
 th {
-    padding: 15px 12px;
     text-align: left;
-    color: #8490a1;
-    font-size: 12px;
-    text-transform: uppercase;
+    padding: 13px 10px;
     background: #f8fafc;
+    color: #8490a1;
+    font-size: 11px;
+    text-transform: uppercase;
 }
 
 td {
-    padding: 14px 12px;
+    padding: 13px 10px;
     border-bottom: 1px solid #edf0f4;
     font-size: 14px;
 }
@@ -286,25 +259,31 @@ td {
 
 .empty {
     text-align: center;
-    padding: 35px;
+    padding: 30px;
     color: #94a3b8;
 }
 
-/* Уведомление */
+.footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+    padding: 10px 0 25px;
+}
 
 .toast {
     position: fixed;
-    bottom: 25px;
-    right: 25px;
+    right: 22px;
+    bottom: 22px;
     background: #172b4d;
     color: white;
-    padding: 15px 22px;
-    border-radius: 12px;
+    padding: 14px 20px;
+    border-radius: 11px;
     opacity: 0;
-    transform: translateY(15px);
-    transition: .3s;
+    transform: translateY(12px);
+    transition: .25s;
     pointer-events: none;
     box-shadow: 0 8px 25px #0002;
+    z-index: 5;
 }
 
 .toast.show {
@@ -312,21 +291,18 @@ td {
     transform: translateY(0);
 }
 
-.footer {
-    text-align: center;
-    color: #94a3b8;
-    font-size: 13px;
-    padding: 20px;
+.status {
+    font-size: 12px;
+    color: #8490a1;
+    margin-top: 12px;
 }
 
-/* Адаптация */
-
-@media(max-width: 700px) {
+@media(max-width:700px) {
     header {
-        padding: 18px 20px;
+        padding: 0 20px;
     }
 
-    .header-right {
+    .header-note {
         display: none;
     }
 
@@ -352,103 +328,96 @@ td {
 <body>
 
 <header>
-    <div class="logo">Мой <span>стол.</span></div>
-    <div class="header-right">Мой личный учёт товаров</div>
+    <div class="logo">My <span>Table.</span></div>
+    <div class="header-note">Личный учёт вещей и товаров</div>
 </header>
 
-<div class="container">
+<main class="container">
 
-    <div class="welcome">
+    <section class="welcome">
         <h1>Моя коллекция</h1>
-        <p>Управляй своими вещами и следи за их стоимостью.</p>
-    </div>
+        <p>Добавляй вещи, фотографии и следи за общей стоимостью.</p>
+    </section>
 
-    <!-- Статистика -->
+    <section class="stats">
 
-    <div class="stats">
-
-        <div class="stat-card">
-            <div class="stat-icon">📦</div>
-            <p>Всего товаров</p>
-            <h2 id="totalItems">0</h2>
+        <div class="stat">
+            <div class="stat-icon">▣</div>
+            <small>Всего товаров</small>
+            <strong id="totalItems">0</strong>
         </div>
 
-        <div class="stat-card">
-            <div class="stat-icon">📊</div>
-            <p>Общее количество</p>
-            <h2 id="totalQty">0</h2>
+        <div class="stat">
+            <div class="stat-icon">▤</div>
+            <small>Общее количество</small>
+            <strong id="totalQty">0</strong>
         </div>
 
-        <div class="stat-card">
-            <div class="stat-icon">💰</div>
-            <p>Общая стоимость</p>
-            <h2 id="totalPrice">0 ₸</h2>
+        <div class="stat">
+            <div class="stat-icon">₸</div>
+            <small>Общая стоимость</small>
+            <strong id="totalPrice">0 ₸</strong>
         </div>
 
-    </div>
+    </section>
 
-    <!-- Добавление товара -->
+    <section class="panel">
 
-    <div class="panel">
-
-        <h2 class="panel-title">＋ Добавить новый товар</h2>
+        <h2>＋ Добавить новый товар</h2>
 
         <div class="form-grid">
 
             <div class="field">
-                <label>Название товара</label>
+                <label for="name">Название товара</label>
                 <input id="name" type="text"
-                placeholder="Например: iPhone 15">
+                maxlength="80" placeholder="Например: Наушники">
             </div>
 
             <div class="field">
-                <label>Цена за штуку (₸)</label>
+                <label for="price">Цена за штуку (₸)</label>
                 <input id="price" type="number"
-                placeholder="Например: 350000" min="0">
+                min="0" step="0.01" placeholder="Например: 25000">
             </div>
 
             <div class="field">
-                <label>Количество</label>
+                <label for="quantity">Количество</label>
                 <input id="quantity" type="number"
-                value="1" min="1" step="1">
+                min="1" step="1" value="1">
             </div>
 
         </div>
 
-        <div class="photo-upload">
+        <label class="upload" for="photo">
+            <strong>＋ Добавить фотографию товара</strong>
+            <br>
+            <small>Фото автоматически уменьшается для экономии места.</small>
+        </label>
 
-            <label class="photo-label" for="photo">
-                📷<br><br>
-                <strong>Добавить фотографию товара</strong>
-                <br>
-                <small>Нажми сюда и выбери фото с компьютера</small>
-            </label>
+        <input id="photo" type="file" accept="image/*">
 
-            <input id="photo" type="file" accept="image/*">
-
-            <img id="preview" alt="Предпросмотр">
-
-        </div>
+        <img id="preview" alt="Предпросмотр фото">
 
         <div class="actions">
 
-            <button class="primary" onclick="addProduct()">
+            <button class="primary" id="addButton" type="button">
                 ＋ Добавить товар
             </button>
 
-            <button class="save" onclick="saveProducts()">
-                💾 Сохранить изменения
+            <button class="save" id="saveButton" type="button">
+                ▣ Сохранить изменения
             </button>
 
         </div>
 
-    </div>
+        <p class="status">
+            Товары и фотографии сохраняются в IndexedDB браузера.
+        </p>
 
-    <!-- Список товаров -->
+    </section>
 
-    <div class="panel">
+    <section class="panel">
 
-        <h2 class="panel-title">Мои товары</h2>
+        <h2>Мои товары</h2>
 
         <div class="table-wrap">
 
@@ -471,45 +440,33 @@ td {
 
         </div>
 
-        <div class="actions">
-            <button class="save" onclick="saveProducts()">
-                💾 Сохранить все товары
-            </button>
-        </div>
-
-    </div>
+    </section>
 
     <div class="footer">
-        © 2026 Мой стол — личный учёт товаров
+        My Table · Личный учёт товаров
     </div>
 
-</div>
+</main>
 
-<div class="toast" id="toast">
-    ✓ Данные успешно сохранены!
-</div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 
-// Загружаем сохранённые товары
+// Настройки базы данных
 
+const DB_NAME = "MyTableDatabase";
+const DB_VERSION = 1;
+const STORE_NAME = "products";
+
+let db;
 let products = [];
+let selectedPhoto = null;
+let toastTimer;
 
-try {
-    products = JSON.parse(
-        localStorage.getItem("myTableProducts") || "[]"
-    );
-
-    if (!Array.isArray(products)) products = [];
-
-} catch {
-    products = [];
-}
-
-let selectedPhoto = "";
+const $ = id => document.getElementById(id);
 
 const money = value =>
-    value.toLocaleString("ru-RU", {
+    Number(value).toLocaleString("ru-RU", {
         maximumFractionDigits: 2
     }) + " ₸";
 
@@ -518,135 +475,299 @@ const money = value =>
 
 function showToast(message) {
 
-    const toast = document.getElementById("toast");
+    const toast = $("toast");
 
     toast.textContent = message;
     toast.classList.add("show");
 
-    setTimeout(() => {
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
         toast.classList.remove("show");
-    }, 2500);
+    }, 2600);
+}
+
+
+// Открытие базы данных IndexedDB
+
+function openDatabase() {
+
+    return new Promise((resolve, reject) => {
+
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+        request.onupgradeneeded = () => {
+
+            const database = request.result;
+
+            if (!database.objectStoreNames.contains(STORE_NAME)) {
+
+                database.createObjectStore(STORE_NAME, {
+                    keyPath: "id",
+                    autoIncrement: true
+                });
+
+            }
+        };
+
+        request.onsuccess = () => resolve(request.result);
+
+        request.onerror = () => reject(request.error);
+
+    });
+}
+
+
+// Получение товаров
+
+function getAllProducts() {
+
+    return new Promise((resolve, reject) => {
+
+        const request = db
+            .transaction(STORE_NAME, "readonly")
+            .objectStore(STORE_NAME)
+            .getAll();
+
+        request.onsuccess = () => resolve(request.result);
+
+        request.onerror = () => reject(request.error);
+
+    });
+}
+
+
+// Добавление в базу
+
+function addToDatabase(product) {
+
+    return new Promise((resolve, reject) => {
+
+        const request = db
+            .transaction(STORE_NAME, "readwrite")
+            .objectStore(STORE_NAME)
+            .add(product);
+
+        request.onsuccess = () => resolve(request.result);
+
+        request.onerror = () => reject(request.error);
+
+    });
+}
+
+
+// Удаление из базы
+
+function deleteFromDatabase(id) {
+
+    return new Promise((resolve, reject) => {
+
+        const request = db
+            .transaction(STORE_NAME, "readwrite")
+            .objectStore(STORE_NAME)
+            .delete(id);
+
+        request.onsuccess = () => resolve();
+
+        request.onerror = () => reject(request.error);
+
+    });
+}
+
+
+// Сохранение всех товаров
+
+function replaceAllInDatabase(items) {
+
+    return new Promise((resolve, reject) => {
+
+        const transaction = db.transaction(STORE_NAME, "readwrite");
+
+        const store = transaction.objectStore(STORE_NAME);
+
+        store.clear();
+
+        items.forEach(item => store.put(item));
+
+        transaction.oncomplete = () => resolve();
+
+        transaction.onerror = () => reject(transaction.error);
+
+        transaction.onabort = () => reject(transaction.error);
+
+    });
+}
+
+
+// Сжатие фотографии
+
+async function compressImage(file) {
+
+    if (!file.type.startsWith("image/")) {
+        throw new Error("Выбери файл изображения.");
+    }
+
+    if (file.size > 25 * 1024 * 1024) {
+        throw new Error("Исходное фото должно быть меньше 25 МБ.");
+    }
+
+    let bitmap;
+
+    try {
+        bitmap = await createImageBitmap(file);
+    } catch {
+        throw new Error("Не удалось открыть это изображение.");
+    }
+
+    const scale = Math.min(
+        1,
+        1400 / Math.max(bitmap.width, bitmap.height)
+    );
+
+    const width = Math.max(1, Math.round(bitmap.width * scale));
+    const height = Math.max(1, Math.round(bitmap.height * scale));
+
+    const canvas = document.createElement("canvas");
+
+    canvas.width = width;
+    canvas.height = height;
+
+    canvas.getContext("2d").drawImage(
+        bitmap, 0, 0, width, height
+    );
+
+    bitmap.close();
+
+    const blob = await new Promise(resolve => {
+        canvas.toBlob(resolve, "image/webp", 0.78);
+    });
+
+    if (!blob) {
+        throw new Error("Не получилось обработать фотографию.");
+    }
+
+    return blob;
 }
 
 
 // Выбор фотографии
 
-document.getElementById("photo").addEventListener("change", function() {
+$("photo").addEventListener("change", async event => {
 
-    const file = this.files[0];
+    const file = event.target.files[0];
 
     if (!file) return;
 
-    if (!file.type.startsWith("image/")) {
-        alert("Выбери изображение!");
-        this.value = "";
-        return;
+    try {
+
+        $("preview").style.display = "none";
+
+        showToast("Обрабатываю фото...");
+
+        selectedPhoto = await compressImage(file);
+
+        $("preview").src = URL.createObjectURL(selectedPhoto);
+
+        $("preview").style.display = "block";
+
+        showToast("Фото готово!");
+
+    } catch(error) {
+
+        selectedPhoto = null;
+
+        event.target.value = "";
+
+        alert(error.message);
+
     }
-
-    if (file.size > 2 * 1024 * 1024) {
-        alert("Размер фото не должен превышать 2 МБ!");
-        this.value = "";
-        return;
-    }
-
-    const reader = new FileReader();
-
-    reader.onload = function(event) {
-
-        selectedPhoto = event.target.result;
-
-        const preview = document.getElementById("preview");
-
-        preview.src = selectedPhoto;
-        preview.style.display = "block";
-    };
-
-    reader.readAsDataURL(file);
 
 });
 
 
 // Добавление товара
 
-function addProduct() {
+async function addProduct() {
 
-    const name = document.getElementById("name").value.trim();
+    const name = $("name").value.trim();
 
-    const priceValue = document.getElementById("price").value;
-    const quantityValue = document.getElementById("quantity").value;
+    const priceText = $("price").value;
+    const qtyText = $("quantity").value;
 
-    const price = Number(priceValue);
-    const quantity = Number(quantityValue);
+    const price = Number(priceText);
+    const quantity = Number(qtyText);
 
     if (
         !name ||
-        priceValue === "" ||
-        quantityValue === "" ||
+        priceText === "" ||
+        qtyText === "" ||
         !Number.isFinite(price) ||
         price < 0 ||
         !Number.isInteger(quantity) ||
         quantity < 1
     ) {
-        alert("Пожалуйста, правильно заполни все поля!");
+
+        alert("Заполни название, цену и количество правильно.");
+
         return;
     }
 
-    products.push({
-        name: name,
-        price: price,
-        quantity: quantity,
-        photo: selectedPhoto
-    });
-
-    // Автоматически сохраняем
+    $("addButton").disabled = true;
 
     try {
 
-        localStorage.setItem(
-            "myTableProducts",
-            JSON.stringify(products)
-        );
+        const product = {
+            name,
+            price,
+            quantity,
+            photo: selectedPhoto
+        };
 
-    } catch {
+        product.id = await addToDatabase(product);
 
-        products.pop();
+        products.push(product);
 
-        alert("Недостаточно места для сохранения. Попробуй уменьшить фото.");
-        return;
+        render();
+
+        $("name").value = "";
+        $("price").value = "";
+        $("quantity").value = "1";
+
+        $("photo").value = "";
+
+        $("preview").style.display = "none";
+        $("preview").removeAttribute("src");
+
+        selectedPhoto = null;
+
+        showToast("Товар добавлен и сохранён!");
+
+    } catch(error) {
+
+        alert("Не удалось сохранить товар. Возможно, в браузере закончилось место.");
+
+    } finally {
+
+        $("addButton").disabled = false;
+
     }
-
-    document.getElementById("name").value = "";
-    document.getElementById("price").value = "";
-    document.getElementById("quantity").value = "1";
-
-    document.getElementById("photo").value = "";
-    document.getElementById("preview").style.display = "none";
-
-    selectedPhoto = "";
-
-    render();
-
-    showToast("✓ Товар добавлен и сохранён!");
 
 }
 
 
 // Ручное сохранение
 
-function saveProducts() {
+async function saveProducts() {
 
     try {
 
-        localStorage.setItem(
-            "myTableProducts",
-            JSON.stringify(products)
-        );
+        await replaceAllInDatabase(products);
 
-        showToast("✓ Все товары успешно сохранены!");
+        showToast("Все товары сохранены!");
 
-    } catch {
+    } catch(error) {
 
-        alert("Не удалось сохранить данные. Возможно, закончилось место в браузере.");
+        alert("Не удалось сохранить данные. Проверь свободное место в браузере.");
 
     }
 
@@ -655,32 +776,25 @@ function saveProducts() {
 
 // Удаление товара
 
-function deleteProduct(index) {
+async function deleteProduct(id) {
 
-    if (!confirm("Точно удалить этот товар?")) return;
-
-    const oldProducts = products;
-
-    products = products.filter((_, i) => i !== index);
+    if (!confirm("Удалить этот товар?")) return;
 
     try {
 
-        localStorage.setItem(
-            "myTableProducts",
-            JSON.stringify(products)
-        );
+        await deleteFromDatabase(id);
+
+        products = products.filter(product => product.id !== id);
+
+        render();
+
+        showToast("Товар удалён.");
 
     } catch {
 
-        products = oldProducts;
-        alert("Не удалось сохранить изменения!");
-        return;
+        alert("Не удалось удалить товар.");
 
     }
-
-    render();
-
-    showToast("Товар удалён!");
 
 }
 
@@ -689,14 +803,14 @@ function deleteProduct(index) {
 
 function render() {
 
-    const list = document.getElementById("productList");
+    const list = $("productList");
 
     list.innerHTML = "";
 
     let totalQty = 0;
     let totalPrice = 0;
 
-    products.forEach((product, index) => {
+    products.forEach(product => {
 
         const sum = product.price * product.quantity;
 
@@ -705,17 +819,16 @@ function render() {
 
         const row = document.createElement("tr");
 
-        // Фото
-
         const photoCell = document.createElement("td");
 
         if (product.photo) {
 
             const img = document.createElement("img");
 
-            img.src = product.photo;
             img.className = "product-img";
             img.alt = "Фото товара";
+
+            img.src = URL.createObjectURL(product.photo);
 
             photoCell.appendChild(img);
 
@@ -725,52 +838,43 @@ function render() {
 
         }
 
-        row.appendChild(photoCell);
-
-        // Название
-
         const nameCell = document.createElement("td");
         nameCell.textContent = product.name;
-        row.appendChild(nameCell);
-
-        // Цена
 
         const priceCell = document.createElement("td");
         priceCell.textContent = money(product.price);
-        row.appendChild(priceCell);
-
-        // Количество
 
         const qtyCell = document.createElement("td");
         qtyCell.textContent = product.quantity;
-        row.appendChild(qtyCell);
-
-        // Сумма
 
         const sumCell = document.createElement("td");
         sumCell.textContent = money(sum);
-        row.appendChild(sumCell);
-
-        // Удаление
 
         const actionCell = document.createElement("td");
 
         const button = document.createElement("button");
 
-        button.textContent = "Удалить";
         button.className = "delete";
+        button.textContent = "Удалить";
 
-        button.onclick = () => deleteProduct(index);
+        button.addEventListener("click", () => {
+            deleteProduct(product.id);
+        });
 
         actionCell.appendChild(button);
 
-        row.appendChild(actionCell);
+        row.append(
+            photoCell,
+            nameCell,
+            priceCell,
+            qtyCell,
+            sumCell,
+            actionCell
+        );
 
         list.appendChild(row);
 
     });
-
-    // Если список пустой
 
     if (products.length === 0) {
 
@@ -781,7 +885,7 @@ function render() {
         cell.colSpan = 6;
         cell.className = "empty";
 
-        cell.textContent = "Здесь пока пусто. Добавь свой первый товар!";
+        cell.textContent = "Пока товаров нет. Добавь свой первый товар!";
 
         row.appendChild(cell);
 
@@ -789,23 +893,50 @@ function render() {
 
     }
 
-    // Обновляем статистику
+    $("totalItems").textContent = products.length;
 
-    document.getElementById("totalItems").textContent =
-        products.length;
+    $("totalQty").textContent = totalQty;
 
-    document.getElementById("totalQty").textContent =
-        totalQty;
-
-    document.getElementById("totalPrice").textContent =
-        money(totalPrice);
+    $("totalPrice").textContent = money(totalPrice);
 
 }
 
 
 // Запуск сайта
 
-render();
+async function startApp() {
+
+    try {
+
+        if (!("indexedDB" in window)) {
+            throw new Error("Браузер не поддерживает IndexedDB.");
+        }
+
+        db = await openDatabase();
+
+        products = await getAllProducts();
+
+        render();
+
+    } catch(error) {
+
+        alert("Не удалось открыть хранилище сайта: " + error.message);
+
+    }
+
+}
+
+
+// Кнопки
+
+$("addButton").addEventListener("click", addProduct);
+
+$("saveButton").addEventListener("click", saveProducts);
+
+
+// Запуск
+
+startApp();
 
 </script>
 
