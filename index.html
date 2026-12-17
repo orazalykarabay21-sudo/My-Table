@@ -3,14 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Pixel Studio: Raw Moments</title>
+  <title>Pixel Studio: Raw Moments — 1.1</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
   <style>
-    /* Pixel theme design tokens */
+    /* ==========================================================
+       PIXEL DESIGN TOKENS & BASE STYLES
+       ========================================================== */
     :root {
-      --font-pixel: 'Press Start 2P', monospace;
+      --font-pixel: 'Press Start 2P', 'Courier New', Courier, monospace;
       --bg-dark: #16100e;
       --bg-panel: #261b18;
       --bg-card: #332420;
@@ -50,7 +52,7 @@
       box-shadow:
         inset 2px 2px 0 var(--border-light),
         inset -2px -2px 0 #18100d,
-        0 4px 0 rgba(0,0,0,0.45);
+        0 4px 0 rgba(0, 0, 0, 0.45);
     }
 
     .pixel-btn {
@@ -66,8 +68,8 @@
       color: var(--text-main);
       background: #4a352e;
       box-shadow:
-        inset 2px 2px 0 rgba(255,255,255,0.18),
-        inset -2px -2px 0 rgba(0,0,0,0.35),
+        inset 2px 2px 0 rgba(255, 255, 255, 0.18),
+        inset -2px -2px 0 rgba(0, 0, 0, 0.35),
         0 3px 0 var(--border-dark);
       transition: transform 0.06s ease, filter 0.1s ease;
       touch-action: manipulation;
@@ -80,7 +82,7 @@
     .pixel-btn:active:not(:disabled) {
       transform: translateY(2px);
       box-shadow:
-        inset 2px 2px 0 rgba(0,0,0,0.25),
+        inset 2px 2px 0 rgba(0, 0, 0, 0.25),
         0 1px 0 var(--border-dark);
     }
 
@@ -89,36 +91,127 @@
       cursor: not-allowed;
     }
 
-    /* MOBILE SWITCHER BAR */
-    .mobile-nav {
+    /* ==========================================================
+       MAIN START SCREEN OVER LIVE PIXEL STUDIO BACKGROUND
+       ========================================================== */
+    .start-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding:
+        max(14px, env(safe-area-inset-top, 14px))
+        max(14px, env(safe-area-inset-right, 14px))
+        max(14px, env(safe-area-inset-bottom, 14px))
+        max(14px, env(safe-area-inset-left, 14px));
+      background: var(--bg-dark);
+    }
+
+    .start-screen.hidden {
       display: none;
-      position: sticky;
-      bottom: 0;
-      z-index: 60;
-      padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
-      background: rgba(22, 16, 14, 0.96);
-      border-top: 3px solid var(--border-dark);
-      gap: 8px;
     }
 
-    .mobile-nav-btn {
-      flex: 1;
-      min-height: 44px;
-      font-family: var(--font-pixel);
-      font-size: 8px;
-      background: var(--bg-card);
-      color: var(--text-muted);
+    #startBgCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      z-index: 0;
+    }
+
+    .start-scrim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(16, 11, 9, 0.58), rgba(10, 7, 6, 0.84));
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .start-top-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .version-tag {
+      background: #1a1210;
+      color: var(--accent-gold);
       border: 3px solid var(--border-dark);
-      cursor: pointer;
-      touch-action: manipulation;
+      box-shadow: inset 1px 1px 0 var(--border-light), 0 3px 0 rgba(0, 0, 0, 0.5);
+      padding: 8px 10px;
+      font-size: 9px;
     }
 
-    .mobile-nav-btn.active {
-      background: var(--accent-gold);
-      color: #16100e;
+    .btn-creator {
+      background: #3d2c4a;
+      color: var(--text-main);
+      min-height: 40px;
+      font-size: 8px;
     }
 
-    /* APP LAYOUT */
+    .start-center {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+      margin: auto 0;
+    }
+
+    .start-title {
+      font-size: 18px;
+      line-height: 1.5;
+      color: var(--accent-gold);
+      text-shadow: 3px 3px 0 #000, -1px -1px 0 #000;
+      animation: startFloat 2.6s ease-in-out infinite;
+    }
+
+    @keyframes startFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .start-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      max-width: 280px;
+    }
+
+    .btn-play-start {
+      background: #2f7d4d;
+      color: #ffffff;
+      font-size: 12px;
+      min-height: 52px;
+    }
+
+    .btn-promos-start {
+      background: #4a352e;
+      color: var(--accent-gold);
+      font-size: 8px;
+      min-height: 44px;
+    }
+
+    .start-bottom-spacer {
+      height: 12px;
+      z-index: 2;
+    }
+
+    /* ==========================================================
+       GAME WORKSPACE & HUD
+       ========================================================== */
     .app-wrap {
       max-width: 1200px;
       margin: 0 auto;
@@ -133,7 +226,6 @@
       gap: 10px;
     }
 
-    /* HUD */
     .hud {
       display: flex;
       flex-wrap: wrap;
@@ -199,40 +291,6 @@
     .stat-money { color: var(--accent-green); }
     .stat-stars { color: var(--accent-gold); }
     .stat-combo { color: var(--accent-purple); }
-    .stat-goal { color: var(--accent-blue); }
-
-    .goal-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 8px 12px;
-      font-size: 7px;
-    }
-
-    .goal-track-wrap {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex: 1;
-      min-width: 220px;
-    }
-
-    .goal-bar {
-      flex: 1;
-      height: 10px;
-      background: #120b0a;
-      border: 2px solid var(--border-dark);
-      overflow: hidden;
-    }
-
-    .goal-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #58a6d6, #58c27d, #f5b942);
-      transition: width 0.2s ease;
-    }
 
     .hud-actions {
       display: flex;
@@ -240,8 +298,8 @@
       gap: 6px;
     }
 
-    /* ENDGAME GOAL BAR */
-    .goal-strip {
+    /* STUDIO UPGRADE PROGRESS (0% - 100% OUT OF 5 555 555 ₸) */
+    .upgrade-strip {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -252,7 +310,7 @@
       color: var(--text-muted);
     }
 
-    .goal-bar {
+    .upgrade-bar {
       flex: 1;
       min-width: 160px;
       height: 8px;
@@ -261,10 +319,10 @@
       overflow: hidden;
     }
 
-    .goal-fill {
+    .upgrade-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--accent-gold), var(--accent-green));
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-green), var(--accent-gold));
       transition: width 0.2s ease;
     }
 
@@ -391,7 +449,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
-      box-shadow: inset 1px 1px 0 rgba(255,255,255,0.08);
+      box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     .order-top {
@@ -409,6 +467,12 @@
     .order-reward {
       color: var(--accent-green);
       font-size: 8px;
+    }
+
+    .order-meta {
+      font-size: 7px;
+      color: var(--text-muted);
+      line-height: 1.4;
     }
 
     .patience-bar {
@@ -513,7 +577,38 @@
       font-size: 7px;
     }
 
-    /* MODALS */
+    /* MOBILE SWITCHER BAR */
+    .mobile-nav {
+      display: none;
+      position: sticky;
+      bottom: 0;
+      z-index: 60;
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+      background: rgba(22, 16, 14, 0.96);
+      border-top: 3px solid var(--border-dark);
+      gap: 8px;
+    }
+
+    .mobile-nav-btn {
+      flex: 1;
+      min-height: 44px;
+      font-family: var(--font-pixel);
+      font-size: 8px;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 3px solid var(--border-dark);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .mobile-nav-btn.active {
+      background: var(--accent-gold);
+      color: #16100e;
+    }
+
+    /* ==========================================================
+       MODALS & RETOUCH EDITOR CONTROLS
+       ========================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -528,7 +623,7 @@
         max(12px, env(safe-area-inset-left, 12px));
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      z-index: 100;
+      z-index: 120;
     }
 
     .modal-backdrop.open {
@@ -537,19 +632,19 @@
 
     .minigame-modal {
       width: 100%;
-      max-width: 440px;
+      max-width: 450px;
       max-height: 92dvh;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
       padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .confirm-modal {
       width: 100%;
-      max-width: 340px;
+      max-width: 350px;
       max-height: 92dvh;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
@@ -599,6 +694,9 @@
       flex-direction: column;
       gap: 4px;
       font-size: 7px;
+      background: #1d1412;
+      border: 2px solid var(--border-dark);
+      padding: 6px 8px;
     }
 
     .slider-label {
@@ -606,9 +704,43 @@
       justify-content: space-between;
     }
 
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-btn {
+      font-family: var(--font-pixel);
+      font-size: 10px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 3px solid var(--border-dark);
+      color: var(--text-main);
+      background: #4a352e;
+      box-shadow:
+        inset 2px 2px 0 rgba(255, 255, 255, 0.18),
+        inset -2px -2px 0 rgba(0, 0, 0, 0.35),
+        0 3px 0 var(--border-dark);
+      touch-action: manipulation;
+    }
+
+    .step-btn:active {
+      transform: translateY(2px);
+      box-shadow:
+        inset 2px 2px 0 rgba(0, 0, 0, 0.25),
+        0 1px 0 var(--border-dark);
+    }
+
     input[type="range"].pixel-range {
       -webkit-appearance: none;
       appearance: none;
+      flex: 1;
       width: 100%;
       height: 16px;
       background: #140d0b;
@@ -633,6 +765,11 @@
       gap: 8px;
     }
 
+    .btn-mg-auto {
+      background: #3d5f8a;
+      min-height: 44px;
+    }
+
     .btn-mg-lock {
       flex: 1;
       background: #2f7d4d;
@@ -645,33 +782,18 @@
       min-height: 44px;
     }
 
-    /* ACHIEVEMENTS */
-    .ach-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-height: 300px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
+    .creator-name {
+      font-size: 10px;
+      color: var(--accent-gold);
+      line-height: 1.5;
     }
 
-    .ach-item {
-      background: var(--bg-card);
-      border: 2px solid var(--border-dark);
-      padding: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 7px;
+    .creator-role {
+      font-size: 8px;
+      color: var(--accent-green);
+      line-height: 1.6;
     }
 
-    .ach-item.done {
-      border-color: var(--accent-gold);
-      background: #3a2e1e;
-    }
-
-    /* PROMO INPUT */
     .pixel-input {
       font-family: var(--font-pixel);
       font-size: 16px;
@@ -715,13 +837,15 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* RESPONSIVE & MOBILE PHONE PORT */
+    /* ==========================================================
+       MOBILE & RESPONSIVE BREAKPOINTS
+       ========================================================== */
     @media (max-width: 860px) {
       .app-wrap {
         padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
         gap: 8px;
       }
-      .mobile-nav {
+      .mobile-nav.visible-mobile {
         display: flex;
       }
       .main-grid {
@@ -741,6 +865,9 @@
       }
       .hud-title {
         font-size: 9px;
+      }
+      .start-title {
+        font-size: 13px;
       }
       .hud-actions .pixel-btn {
         min-height: 40px;
@@ -765,11 +892,36 @@
       .mg-actions {
         flex-direction: column;
       }
+      .start-title {
+        font-size: 11px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="app-wrap">
+  <!-- START SCREEN OVER LIVE PIXEL STUDIO BACKGROUND -->
+  <section class="start-screen" id="startScreen" aria-label="Главный экран">
+    <canvas id="startBgCanvas" width="480" height="300"></canvas>
+    <div class="start-scrim"></div>
+
+    <div class="start-top-bar">
+      <div class="version-tag" id="versionBadge">1.1</div>
+      <button type="button" class="pixel-btn btn-creator" id="btnCreator">СОЗДАТЕЛЬ</button>
+    </div>
+
+    <div class="start-center">
+      <div class="start-title">PIXEL STUDIO:<br />RAW MOMENTS</div>
+      <div class="start-actions">
+        <button type="button" class="pixel-btn btn-play-start" id="btnPlayStart">ИГРАТЬ</button>
+        <button type="button" class="pixel-btn btn-promos-start" id="btnPromosStart">ПРОМОКОДЫ</button>
+      </div>
+    </div>
+
+    <div class="start-bottom-spacer"></div>
+  </section>
+
+  <!-- GAME WORKSPACE -->
+  <div class="app-wrap hidden" id="gameApp">
     <!-- TOP HUD -->
     <header class="hud pixel-box">
       <div class="hud-brand">
@@ -782,36 +934,30 @@
       </div>
 
       <div class="hud-stats">
-        <div class="stat-pill stat-money">💰 <span id="hudMoney">1 500 ₸</span></div>
+        <div class="stat-pill stat-money">💰 <span id="hudMoney">2 000 ₸</span></div>
         <div class="stat-pill stat-stars">⭐ <span id="hudStars">0</span></div>
         <div class="stat-pill stat-combo">🔥 x<span id="hudCombo">1.0</span></div>
-        <div class="stat-pill stat-goal" id="hudGoalPill">🎯 Цель: 10 000 000 ₸</div>
       </div>
 
       <div class="hud-actions">
-        <button class="pixel-btn" id="btnToggleEdit" title="Вкл/выкл мини-игру">🎚 ОБРАБОТКА: ВКЛ</button>
-        <button class="pixel-btn" id="btnMute" title="Звук">🔊</button>
-        <button class="pixel-btn" id="btnAch" title="Достижения">🏆</button>
-        <button class="pixel-btn" id="btnReset" title="Сброс сохранения">↺</button>
+        <button type="button" class="pixel-btn" id="btnMenu">МЕНЮ</button>
+        <button type="button" class="pixel-btn" id="btnToggleEdit">🎚 РЕДАКТОР: ВКЛ</button>
+        <button type="button" class="pixel-btn" id="btnMute">🔊</button>
+        <button type="button" class="pixel-btn" id="btnReset">↺</button>
       </div>
     </header>
 
-    <!-- 10 000 000 ₸ GOAL & 5 555 555 ₸ UPGRADES PROGRESS -->
-    <section class="goal-strip pixel-box">
-      <div class="goal-track-wrap">
-        <span style="color: var(--accent-gold);">🎯 ЦЕЛЬ 10 000 000 ₸:</span>
-        <div class="goal-bar"><div class="goal-fill" id="goalFill"></div></div>
-        <span id="goalPct" style="color: var(--accent-green);">0%</span>
-      </div>
-      <div id="upgradesSumText" style="color: var(--text-muted);">
-        Улучшения: 0 / 5 555 555 ₸
-      </div>
+    <!-- STUDIO UPGRADE PROGRESS BAR (0% - 100% OF 5 555 555 ₸) -->
+    <section class="upgrade-strip pixel-box">
+      <span>🛠 ПРОКАЧКА СТУДИИ:</span>
+      <div class="upgrade-bar"><div class="upgrade-fill" id="upgradeFill"></div></div>
+      <span id="upgradePctText" style="color: var(--accent-gold);">0%</span>
     </section>
 
     <!-- RANDOM EVENT BANNER -->
     <div class="event-banner" id="eventBanner">
       <span id="eventText">🔥 ВИРУСНЫЙ ПОСТ! x2 к оплате!</span>
-      <span id="eventTimer">15с</span>
+      <span id="eventTimer">20с</span>
     </div>
 
     <!-- MAIN CONTENT -->
@@ -823,7 +969,7 @@
         </div>
 
         <div class="hint-bar">
-          <span>💡 Клик по клиенту/фотографу — съёмка и промокод</span>
+          <span>💡 Клик по фотографу — промокод</span>
           <div class="bg-selector" id="bgSelector"></div>
         </div>
 
@@ -844,10 +990,10 @@
         </div>
 
         <div class="shop-tabs">
-          <button class="tab-btn active" data-tab="gear">Техника</button>
-          <button class="tab-btn" data-tab="decor">Декор</button>
-          <button class="tab-btn" data-tab="staff">Персонал</button>
-          <button class="tab-btn" data-tab="skills">Навыки</button>
+          <button type="button" class="tab-btn active" data-tab="gear">Техника</button>
+          <button type="button" class="tab-btn" data-tab="decor">Декор</button>
+          <button type="button" class="tab-btn" data-tab="staff">Персонал</button>
+          <button type="button" class="tab-btn" data-tab="skills">Навыки</button>
         </div>
 
         <div class="shop-list" id="shopList"></div>
@@ -856,16 +1002,26 @@
   </div>
 
   <!-- MOBILE BOTTOM NAVIGATION -->
-  <nav class="mobile-nav" id="mobileNav" aria-label="Навигация по экранам">
+  <nav class="mobile-nav" id="mobileNav" aria-label="Навигация">
     <button type="button" class="mobile-nav-btn active" id="navStudio">📸 СТУДИЯ</button>
     <button type="button" class="mobile-nav-btn" id="navShop">🛒 МАГАЗИН</button>
   </nav>
 
-  <!-- PHOTO EDITING MINI-GAME MODAL -->
+  <!-- CREATOR INFO MODAL -->
+  <div class="modal-backdrop" id="creatorModal">
+    <div class="confirm-modal pixel-box">
+      <div class="mg-title">🎬 СОЗДАТЕЛЬ</div>
+      <div class="creator-name">Карабай оразалы</div>
+      <div class="creator-role">Создатель<br />Генеральный директор</div>
+      <button type="button" class="pixel-btn btn-mg-lock" id="btnCloseCreator">ЗАКРЫТЬ</button>
+    </div>
+  </div>
+
+  <!-- PHOTO & PEOPLE RETOUCH EDITOR MODAL -->
   <div class="modal-backdrop" id="mgModal">
     <div class="minigame-modal pixel-box">
-      <div class="mg-title">🎞 ЦВЕТОКОРРЕКЦИЯ</div>
-      <div class="mg-subtitle" id="mgClientLabel">Настрой кадр под пожелания клиента!</div>
+      <div class="mg-title">🎞 ФОТО И РЕТУШЬ ЛЮДЕЙ</div>
+      <div class="mg-subtitle" id="mgClientLabel">Настрой кадр и ретушь под пожелания клиента!</div>
 
       <div class="mg-preview-wrap">
         <canvas id="mgCanvas" width="160" height="120"></canvas>
@@ -877,7 +1033,11 @@
           <span>☀ Экспозиция</span>
           <span id="valExp">0</span>
         </div>
-        <input type="range" class="pixel-range" id="rngExp" min="-50" max="50" value="0" />
+        <div class="stepper-row">
+          <button type="button" class="step-btn" data-step-target="exp" data-step-dir="-1" aria-label="Уменьшить экспозицию">-</button>
+          <input type="range" class="pixel-range" id="rngExp" min="-50" max="50" value="0" />
+          <button type="button" class="step-btn" data-step-target="exp" data-step-dir="1" aria-label="Увеличить экспозицию">+</button>
+        </div>
       </div>
 
       <div class="slider-group">
@@ -885,7 +1045,11 @@
           <span>◐ Контраст</span>
           <span id="valCon">0</span>
         </div>
-        <input type="range" class="pixel-range" id="rngCon" min="-50" max="50" value="0" />
+        <div class="stepper-row">
+          <button type="button" class="step-btn" data-step-target="con" data-step-dir="-1" aria-label="Уменьшить контраст">-</button>
+          <input type="range" class="pixel-range" id="rngCon" min="-50" max="50" value="0" />
+          <button type="button" class="step-btn" data-step-target="con" data-step-dir="1" aria-label="Увеличить контраст">+</button>
+        </div>
       </div>
 
       <div class="slider-group">
@@ -893,35 +1057,67 @@
           <span>🎨 Теплота</span>
           <span id="valWarm">0</span>
         </div>
-        <input type="range" class="pixel-range" id="rngWarm" min="-50" max="50" value="0" />
+        <div class="stepper-row">
+          <button type="button" class="step-btn" data-step-target="warm" data-step-dir="-1" aria-label="Уменьшить теплоту">-</button>
+          <input type="range" class="pixel-range" id="rngWarm" min="-50" max="50" value="0" />
+          <button type="button" class="step-btn" data-step-target="warm" data-step-dir="1" aria-label="Увеличить теплоту">+</button>
+        </div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label">
+          <span>✨ Кожа</span>
+          <span id="valSkin">0</span>
+        </div>
+        <div class="stepper-row">
+          <button type="button" class="step-btn" data-step-target="skin" data-step-dir="-1" aria-label="Уменьшить ретушь кожи">-</button>
+          <input type="range" class="pixel-range" id="rngSkin" min="-50" max="50" value="0" />
+          <button type="button" class="step-btn" data-step-target="skin" data-step-dir="1" aria-label="Увеличить ретушь кожи">+</button>
+        </div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label">
+          <span>👁 Глаза</span>
+          <span id="valEyes">0</span>
+        </div>
+        <div class="stepper-row">
+          <button type="button" class="step-btn" data-step-target="eyes" data-step-dir="-1" aria-label="Уменьшить блеск глаз">-</button>
+          <input type="range" class="pixel-range" id="rngEyes" min="-50" max="50" value="0" />
+          <button type="button" class="step-btn" data-step-target="eyes" data-step-dir="1" aria-label="Увеличить блеск глаз">+</button>
+        </div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-label">
+          <span>😊 Поза/Улыбка</span>
+          <span id="valPose">0</span>
+        </div>
+        <div class="stepper-row">
+          <button type="button" class="step-btn" data-step-target="pose" data-step-dir="-1" aria-label="Уменьшить позу и улыбку">-</button>
+          <input type="range" class="pixel-range" id="rngPose" min="-50" max="50" value="0" />
+          <button type="button" class="step-btn" data-step-target="pose" data-step-dir="1" aria-label="Увеличить позу и улыбку">+</button>
+        </div>
       </div>
 
       <div class="mg-actions">
-        <button class="pixel-btn btn-mg-lock" id="btnMgDone">ГОТОВО</button>
-        <button class="pixel-btn btn-mg-skip" id="btnMgSkip">БЕЗ ПРАВОК</button>
+        <button type="button" class="pixel-btn btn-mg-auto" id="btnMgAuto">⚡ АВТО</button>
+        <button type="button" class="pixel-btn btn-mg-lock" id="btnMgDone">ГОТОВО</button>
+        <button type="button" class="pixel-btn btn-mg-skip" id="btnMgSkip">БЕЗ ПРАВОК</button>
       </div>
     </div>
   </div>
 
-  <!-- ACHIEVEMENTS MODAL -->
-  <div class="modal-backdrop" id="achModal">
-    <div class="minigame-modal pixel-box">
-      <div class="mg-title">🏆 ДОСТИЖЕНИЯ</div>
-      <div class="ach-list" id="achList"></div>
-      <button class="pixel-btn btn-mg-skip" id="btnCloseAch">ЗАКРЫТЬ</button>
-    </div>
-  </div>
-
-  <!-- PROMO CODE MODAL (EASTER EGG) -->
+  <!-- PROMO CODE MODAL -->
   <div class="modal-backdrop" id="promoModal">
     <div class="confirm-modal pixel-box">
-      <div class="mg-title">🎁 ПРОМОКОД</div>
-      <div class="mg-subtitle">Введите секретный код от фотографа, чтобы получить бонус!</div>
+      <div class="mg-title">🎁 ПРОМОКОДЫ</div>
+      <div class="mg-subtitle">Введите промокод от фотографа и получите бонус тенге.</div>
       <input type="text" class="pixel-input" id="promoInput" placeholder="Введите промокод..." autocomplete="off" />
       <div id="promoMsg" style="font-size:7px;min-height:10px;"></div>
       <div class="mg-actions">
-        <button class="pixel-btn btn-mg-lock" id="btnPromoApply">АКТИВИРОВАТЬ</button>
-        <button class="pixel-btn btn-mg-skip" id="btnPromoClose">ЗАКРЫТЬ</button>
+        <button type="button" class="pixel-btn btn-mg-lock" id="btnPromoApply">АКТИВИРОВАТЬ</button>
+        <button type="button" class="pixel-btn btn-mg-skip" id="btnPromoClose">ЗАКРЫТЬ</button>
       </div>
     </div>
   </div>
@@ -932,8 +1128,8 @@
       <div class="mg-title">↺ СБРОС ИГРЫ</div>
       <div class="mg-subtitle">Удалить весь прогресс, деньги и улучшения?</div>
       <div class="mg-actions">
-        <button class="pixel-btn btn-mg-skip" id="btnResetYes">ДА, СБРОСИТЬ</button>
-        <button class="pixel-btn btn-mg-lock" id="btnResetNo">ОТМЕНА</button>
+        <button type="button" class="pixel-btn btn-mg-skip" id="btnResetYes">ДА, СБРОСИТЬ</button>
+        <button type="button" class="pixel-btn btn-mg-lock" id="btnResetNo">ОТМЕНА</button>
       </div>
     </div>
   </div>
@@ -945,123 +1141,135 @@
     (() => {
       'use strict';
 
-      /* ================= CONSTANTS & EXACT ECONOMY ================= */
-      const SAVE_KEY = 'pixel_studio_raw_moments_exact_v1';
+      /* ==========================================================
+         CONSTANTS & EXACT ECONOMY (TOTAL UPGRADES = 5 555 555 ₸)
+         ========================================================== */
+      const SAVE_KEY = 'pixel_studio_raw_moments_save_v1_1';
       const MAX_ORDERS = 3;
       const TOTAL_UPGRADES_COST = 5555555;
-      const STUDIO_GOAL = 10000000;
-      const PROMO_CODE = 'малика топ';
-      const PROMO_REWARD = 500000;
+
+      const PROMO_CODES = {
+        'малика топ': 500000,
+        'арай топ': 777777,
+        'дин винчестер': 1222222
+      };
 
       const BACKGROUNDS = [
         { id: 'gray', name: 'Серый', price: 0, wall: '#5e5552', wall2: '#4f4744', floor: '#8a6b52', floor2: '#785a43' },
-        { id: 'neon', name: 'Неон', price: 4500, wall: '#281d3d', wall2: '#1f1530', floor: '#2b2238', floor2: '#21192b' },
-        { id: 'beach', name: 'Пляж', price: 12000, wall: '#66c2e0', wall2: '#48a4c7', floor: '#e8cb89', floor2: '#d9b973' },
-        { id: 'loft', name: 'Лофт', price: 28000, wall: '#784839', wall2: '#63382b', floor: '#594235', floor2: '#473328' }
+        { id: 'neon', name: 'Неон', price: 3500, wall: '#281d3d', wall2: '#1f1530', floor: '#2b2238', floor2: '#21192b' },
+        { id: 'beach', name: 'Пляж', price: 8500, wall: '#66c2e0', wall2: '#48a4c7', floor: '#e8cb89', floor2: '#d9b973' },
+        { id: 'loft', name: 'Лофт', price: 18000, wall: '#784839', wall2: '#63382b', floor: '#594235', floor2: '#473328' }
       ];
 
+      // Generous order patience timers (45s–65s base plus bonuses)
       const CLIENT_TYPES = [
-        { id: 'portrait', name: 'Портрет', icon: '🧑', basePay: 1650, basePatience: 28, xp: 24, shirt: '#58a6d6', target: { exp: 10, con: 12, warm: 5 } },
-        { id: 'pet', name: 'Питомец', icon: '🐶', basePay: 2300, basePatience: 25, xp: 30, shirt: '#d48c55', target: { exp: 18, con: 5, warm: 15 } },
-        { id: 'cosplay', name: 'Косплей', icon: '🎭', basePay: 3400, basePatience: 26, xp: 40, shirt: '#b57edc', target: { exp: -8, con: 26, warm: -18 } },
-        { id: 'blogger', name: 'Блогер', icon: '📱', basePay: 4800, basePatience: 23, xp: 50, shirt: '#e0527d', target: { exp: 22, con: 18, warm: 20 } },
-        { id: 'vip', name: 'VIP-звезда', icon: '👑', basePay: 8500, basePatience: 21, xp: 80, shirt: '#f5b942', target: { exp: 6, con: 30, warm: 8 } }
+        { id: 'portrait', name: 'Портрет', icon: '🧑', basePay: 2200, basePatience: 62, xp: 24, shirt: '#58a6d6', target: { exp: 10, con: 12, warm: 5, skin: 15, eyes: 10, pose: 12 } },
+        { id: 'pet', name: 'Питомец', icon: '🐶', basePay: 3000, basePatience: 58, xp: 30, shirt: '#d48c55', target: { exp: 18, con: 5, warm: 15, skin: 5, eyes: 22, pose: 15 } },
+        { id: 'cosplay', name: 'Косплей', icon: '🎭', basePay: 4200, basePatience: 60, xp: 38, shirt: '#b57edc', target: { exp: -8, con: 26, warm: -18, skin: 20, eyes: 24, pose: 18 } },
+        { id: 'blogger', name: 'Блогер', icon: '📱', basePay: 5800, basePatience: 50, xp: 48, shirt: '#e0527d', target: { exp: 22, con: 18, warm: 20, skin: 26, eyes: 16, pose: 25 } },
+        { id: 'vip', name: 'VIP-звезда', icon: '👑', basePay: 9800, basePatience: 45, xp: 75, shirt: '#f5b942', target: { exp: 6, con: 30, warm: 8, skin: 28, eyes: 20, pose: 22 } }
       ];
 
       const RANDOM_EVENTS = [
-        { id: 'viral', text: '🔥 ВИРУСНЫЙ ПОСТ! x2 к доходу!', mult: 2, duration: 20 },
-        { id: 'rush', text: '⚡ НАПЛЫВ БЛОГЕРОВ! Заказы быстрее!', mult: 1.5, duration: 18 },
-        { id: 'vip_fever', text: '👑 VIP-ЛИХОРАДКА! x2.5 к доходу!', mult: 2.5, duration: 16 }
+        { id: 'viral', text: '🔥 ВИРУСНЫЙ ПОСТ! x2 к доходу!', mult: 2, duration: 24 },
+        { id: 'rush', text: '⚡ НАПЛЫВ КЛИЕНТОВ! Заказы быстрее!', mult: 1.5, duration: 22 },
+        { id: 'vip_fever', text: '👑 VIP-ЛИХОРАДКА! x2.5 к доходу!', mult: 2.5, duration: 20 }
       ];
 
-      // Exact integer level prices summing to 5,555,555 ₸ across all upgrades
-      const SHOP_ITEMS = [
-        {
-          id: 'camera', tab: 'gear', name: 'Камера RAW', desc: '+25% к оплате заказов',
-          costs: [6000, 12000, 24000, 48000, 96000], max: 5
-        },
-        {
-          id: 'lens', tab: 'gear', name: 'Объектив 50mm', desc: '+15% к точности и звёздам',
-          costs: [10000, 25000, 55000, 120000], max: 4
-        },
-        {
-          id: 'flash', tab: 'gear', name: 'Студийный свет', desc: '+4с терпения клиентов',
-          costs: [8000, 18000, 40000, 88000], max: 4
-        },
-        {
-          id: 'plant', tab: 'decor', name: 'Фикус в горшке', desc: '+12% к чаевым',
-          costs: [5000, 15000, 35000], max: 3
-        },
-        {
-          id: 'neonSign', tab: 'decor', name: 'Неоновая вывеска', desc: '+25% к чаевым',
-          costs: [18000, 45000, 105000], max: 3
-        },
-        {
-          id: 'rgbTubes', tab: 'decor', name: 'RGB-трубки', desc: '+35% к оплате заказов',
-          costs: [35000, 90000, 210000], max: 3
-        },
-        {
-          id: 'assistant', tab: 'staff', name: 'Ассистент', desc: '+1 800 ₸/с автодоход',
-          costs: [15000, 35000, 80000, 180000, 390000], max: 5
-        },
-        {
-          id: 'retoucher', tab: 'staff', name: 'Ретушёр', desc: '+5 500 ₸/с автодоход',
-          costs: [60000, 160000, 380000, 860000], max: 4
-        },
-        {
-          id: 'marketing', tab: 'skills', name: 'Таргет и Reels', desc: 'Быстрее заказы и выше чек',
-          costs: [30000, 75000, 180000, 420000], max: 4
-        },
-        {
-          id: 'charisma', tab: 'skills', name: 'Харизма', desc: '+20% XP и дольше комбо',
-          costs: [40000, 95000, 220000, 1227555], max: 4
+      // Raw integer level costs summing to exactly 5 555 555 ₸
+      const RAW_UPGRADE_SPECS = [
+        { id: 'camera', tab: 'gear', name: 'Камера RAW', desc: '+28% к оплате заказов', rawCosts: [6000, 12000, 24000, 48000, 96000] },
+        { id: 'lens', tab: 'gear', name: 'Объектив 50mm', desc: '+15% к точности и звёздам', rawCosts: [10000, 25000, 55000, 120000] },
+        { id: 'flash', tab: 'gear', name: 'Студийный свет', desc: '+7с терпения клиентов', rawCosts: [8000, 18000, 40000, 88000] },
+        { id: 'roomScale', tab: 'decor', name: 'Расширение комнаты', desc: 'Больше зал, софтбокс и диван', rawCosts: [14000, 42000, 110000, 240000] },
+        { id: 'plant', tab: 'decor', name: 'Фикус в горшке', desc: '+14% к чаевым', rawCosts: [5000, 15000, 35000] },
+        { id: 'neonSign', tab: 'decor', name: 'Неоновая вывеска', desc: '+25% к чаевым', rawCosts: [18000, 45000, 105000] },
+        { id: 'rgbTubes', tab: 'decor', name: 'RGB-трубки', desc: '+35% к оплате заказов', rawCosts: [35000, 90000, 210000] },
+        { id: 'assistant', tab: 'staff', name: 'Ассистент', desc: '+2 200 ₸/с автодоход', rawCosts: [15000, 35000, 80000, 180000, 390000] },
+        { id: 'retoucher', tab: 'staff', name: 'Ретушёр', desc: '+6 500 ₸/с автодоход', rawCosts: [60000, 160000, 380000, 860000] },
+        { id: 'marketing', tab: 'skills', name: 'Таргет и Reels', desc: 'Быстрее заказы и +5с терпения', rawCosts: [30000, 75000, 180000, 420000] },
+        { id: 'charisma', tab: 'skills', name: 'Харизма', desc: '+22% XP и выше комбо', rawCosts: [40000, 95000, 220000, 791555] }
+      ];
+
+      function buildScaledShopItems() {
+        const flat = [];
+        for (const spec of RAW_UPGRADE_SPECS) {
+          for (let i = 0; i < spec.rawCosts.length; i++) {
+            flat.push({ spec, levelIdx: i, raw: spec.rawCosts[i] });
+          }
         }
-      ];
+        const rawSum = flat.reduce((acc, entry) => acc + entry.raw, 0);
+        const exactCosts = flat.map(entry => Math.floor((entry.raw * TOTAL_UPGRADES_COST) / rawSum));
+        const currentSum = exactCosts.reduce((acc, v) => acc + v, 0);
+        let remainder = TOTAL_UPGRADES_COST - currentSum;
+        for (let i = 0; i < exactCosts.length && remainder > 0; i++) {
+          exactCosts[i] += 1;
+          remainder -= 1;
+        }
 
-      // Verify exact total cost equals 5,555,555
-      const COMPUTED_TOTAL_COST = SHOP_ITEMS.reduce(
-        (sum, item) => sum + item.costs.reduce((a, b) => a + b, 0),
-        0
-      );
-      if (COMPUTED_TOTAL_COST !== TOTAL_UPGRADES_COST) {
-        console.warn('Upgrade sum mismatch:', COMPUTED_TOTAL_COST, 'expected:', TOTAL_UPGRADES_COST);
+        const costBuckets = new Map();
+        flat.forEach((entry, idx) => {
+          if (!costBuckets.has(entry.spec.id)) {
+            costBuckets.set(entry.spec.id, []);
+          }
+          costBuckets.get(entry.spec.id).push(exactCosts[idx]);
+        });
+
+        return RAW_UPGRADE_SPECS.map(spec => {
+          const costs = costBuckets.get(spec.id) || [];
+          return {
+            id: spec.id,
+            tab: spec.tab,
+            name: spec.name,
+            desc: spec.desc,
+            costs,
+            max: costs.length
+          };
+        });
       }
 
-      const ACHIEVEMENTS = [
-        { id: 'first_shot', name: 'Первый кадр', desc: 'Выполнить 1 заказ', check: s => s.totalShots >= 1, reward: 2500 },
-        { id: 'five_star', name: 'Идеальный RAW', desc: 'Получить 5⭐ (3 раза)', check: s => s.fiveStarShots >= 3, reward: 8000 },
-        { id: 'rich_50k', name: 'Успешный старт', desc: 'Накопить 50 000 ₸', check: s => s.money >= 50000, reward: 15000 },
-        { id: 'rich_500k', name: 'Студия мечты', desc: 'Накопить 500 000 ₸', check: s => s.money >= 500000, reward: 75000 },
-        { id: 'all_upgrades', name: 'Полный фарш (5.55M)', desc: 'Купить все улучшения студии', check: s => getSpentOnUpgrades(s) >= TOTAL_UPGRADES_COST, reward: 250000 },
-        { id: 'goal_10m', name: 'Магнат 10 000 000 ₸', desc: 'Достичь цели 10 000 000 ₸', check: s => s.money >= STUDIO_GOAL, reward: 1000000 }
-      ];
+      const SHOP_ITEMS = buildScaledShopItems();
 
       const DEFAULT_STATE = {
-        money: 1500,
+        money: 2000,
         stars: 0,
         xp: 0,
         level: 1,
         totalShots: 0,
-        fiveStarShots: 0,
         combo: 0,
         editEnabled: true,
         muted: false,
         activeBg: 'gray',
         unlockedBgs: ['gray'],
-        promoUsed: false,
-        goalCelebrated: false,
-        achievements: [],
+        usedPromos: [],
         upgrades: {
           camera: 0, lens: 0, flash: 0,
-          plant: 0, neonSign: 0, rgbTubes: 0,
+          roomScale: 0, plant: 0, neonSign: 0, rgbTubes: 0,
           assistant: 0, retoucher: 0,
           marketing: 0, charisma: 0
         }
       };
 
-      /* ================= SAFE UTILS ================= */
-      const safeNum = (v, fallback = 0) => (typeof v === 'number' && Number.isFinite(v) ? v : fallback);
-      const formatMoney = (n) => Math.floor(Math.max(0, safeNum(n, 0))).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸';
+      /* ==========================================================
+         SAFE MATH & STORAGE PERSISTENCE
+         ========================================================== */
+      function safeNum(v, fallback = 0) {
+        return typeof v === 'number' && Number.isFinite(v) ? v : fallback;
+      }
+
+      function formatMoney(n) {
+        const val = Math.floor(Math.max(0, safeNum(n, 0)));
+        return val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₸';
+      }
+
+      function cloneDefaultState() {
+        return {
+          ...DEFAULT_STATE,
+          unlockedBgs: [...DEFAULT_STATE.unlockedBgs],
+          usedPromos: [...DEFAULT_STATE.usedPromos],
+          upgrades: { ...DEFAULT_STATE.upgrades }
+        };
+      }
 
       function getSpentOnUpgrades(s) {
         if (!s || !s.upgrades) return 0;
@@ -1072,16 +1280,14 @@
             spent += safeNum(item.costs[i], 0);
           }
         }
-        return spent;
+        return Math.min(TOTAL_UPGRADES_COST, spent);
       }
 
-      function cloneDefaultState() {
-        return {
-          ...DEFAULT_STATE,
-          unlockedBgs: [...DEFAULT_STATE.unlockedBgs],
-          achievements: [...DEFAULT_STATE.achievements],
-          upgrades: { ...DEFAULT_STATE.upgrades }
-        };
+      function getUpgradeProgressPercent(s) {
+        const spent = getSpentOnUpgrades(s);
+        if (spent >= TOTAL_UPGRADES_COST) return 100;
+        const pct = Math.floor((spent / TOTAL_UPGRADES_COST) * 100);
+        return Math.max(0, Math.min(99, pct));
       }
 
       function loadState() {
@@ -1092,14 +1298,18 @@
           const parsed = JSON.parse(raw);
           if (!parsed || typeof parsed !== 'object') return base;
 
+          const validPromoKeys = Object.keys(PROMO_CODES);
+          const promos = Array.isArray(parsed.usedPromos)
+            ? Array.from(new Set(parsed.usedPromos.filter(k => typeof k === 'string' && validPromoKeys.includes(k))))
+            : [];
+
           const merged = {
             ...base,
             money: Math.max(0, safeNum(parsed.money, base.money)),
-            stars: Math.max(0, safeNum(parsed.stars, base.stars)),
+            stars: Math.max(0, Math.floor(safeNum(parsed.stars, base.stars))),
             xp: Math.max(0, safeNum(parsed.xp, base.xp)),
             level: Math.max(1, Math.floor(safeNum(parsed.level, base.level))),
             totalShots: Math.max(0, Math.floor(safeNum(parsed.totalShots, 0))),
-            fiveStarShots: Math.max(0, Math.floor(safeNum(parsed.fiveStarShots, 0))),
             combo: Math.max(0, Math.floor(safeNum(parsed.combo, 0))),
             editEnabled: typeof parsed.editEnabled === 'boolean' ? parsed.editEnabled : true,
             muted: typeof parsed.muted === 'boolean' ? parsed.muted : false,
@@ -1107,22 +1317,21 @@
             unlockedBgs: Array.isArray(parsed.unlockedBgs)
               ? Array.from(new Set(['gray', ...parsed.unlockedBgs.filter(id => BACKGROUNDS.some(b => b.id === id))]))
               : ['gray'],
-            promoUsed: Boolean(parsed.promoUsed),
-            goalCelebrated: Boolean(parsed.goalCelebrated),
-            achievements: Array.isArray(parsed.achievements) ? parsed.achievements.filter(id => typeof id === 'string') : [],
+            usedPromos: promos,
             upgrades: { ...base.upgrades }
           };
 
           if (parsed.upgrades && typeof parsed.upgrades === 'object') {
-            for (const key of Object.keys(base.upgrades)) {
-              const item = SHOP_ITEMS.find(i => i.id === key);
-              const maxLvl = item ? item.max : 99;
-              merged.upgrades[key] = Math.min(maxLvl, Math.max(0, Math.floor(safeNum(parsed.upgrades[key], 0))));
+            for (const item of SHOP_ITEMS) {
+              merged.upgrades[item.id] = Math.min(
+                item.max,
+                Math.max(0, Math.floor(safeNum(parsed.upgrades[item.id], 0)))
+              );
             }
           }
           return merged;
         } catch (err) {
-          console.warn('Не удалось загрузить сохранение:', err);
+          console.warn('Ошибка чтения сохранения:', err);
           return base;
         }
       }
@@ -1131,38 +1340,42 @@
         try {
           localStorage.setItem(SAVE_KEY, JSON.stringify(state));
         } catch (err) {
-          console.warn('Не удалось сохранить игру:', err);
+          console.warn('Ошибка записи сохранения:', err);
         }
       }
 
+      /* ==========================================================
+         RUNTIME STATE
+         ========================================================== */
       let state = loadState();
       let currentTab = 'gear';
       let orders = [];
       let nextOrderId = 1;
-      let orderSpawnTimer = 1.2;
+      let orderSpawnTimer = 1.0;
+      let inStartScreen = true;
 
-      // Animation / loop state
       let animTime = 0;
       let dayTime = 0.25;
       let lastFrameTime = performance.now();
       let flashAlpha = 0;
       let idleAccum = 0;
       let activeEvent = null;
-      let eventCooldown = 24;
+      let eventCooldown = 26;
       let particles = [];
       let flashSparks = [];
       let photogHitbox = { x: 0, y: 0, w: 0, h: 0 };
       let clientHitboxes = [];
       let suppressNextClickAfterTap = false;
 
-      // Mini-game state
       const mg = {
         active: false,
         order: null,
-        target: { exp: 0, con: 0, warm: 0 }
+        target: { exp: 0, con: 0, warm: 0, skin: 0, eyes: 0, pose: 0 }
       };
 
-      /* ================= WEB AUDIO API ================= */
+      /* ==========================================================
+         SAFE WEB AUDIO API SFX
+         ========================================================== */
       let audioCtx = null;
 
       function ensureAudio() {
@@ -1227,11 +1440,18 @@
             osc.stop(now + 0.15);
           }
         } catch {
-          // Ignore audio errors safely
+          // Ignore Web Audio errors safely
         }
       }
 
-      /* ================= DOM REFS ================= */
+      /* ==========================================================
+         DOM REFERENCES
+         ========================================================== */
+      const startScreen = document.getElementById('startScreen');
+      const startBgCanvas = document.getElementById('startBgCanvas');
+      const startBgCtx = startBgCanvas.getContext('2d');
+      const gameApp = document.getElementById('gameApp');
+
       const canvas = document.getElementById('studioCanvas');
       const ctx = canvas.getContext('2d');
       const mgCanvas = document.getElementById('mgCanvas');
@@ -1243,9 +1463,8 @@
       const hudMoney = document.getElementById('hudMoney');
       const hudStars = document.getElementById('hudStars');
       const hudCombo = document.getElementById('hudCombo');
-      const goalFill = document.getElementById('goalFill');
-      const goalPct = document.getElementById('goalPct');
-      const upgradesSumText = document.getElementById('upgradesSumText');
+      const upgradeFill = document.getElementById('upgradeFill');
+      const upgradePctText = document.getElementById('upgradePctText');
       const idleRateEl = document.getElementById('idleRate');
       const orderCountEl = document.getElementById('orderCount');
       const ordersListEl = document.getElementById('ordersList');
@@ -1258,25 +1477,80 @@
 
       const btnToggleEdit = document.getElementById('btnToggleEdit');
       const btnMute = document.getElementById('btnMute');
+      const creatorModal = document.getElementById('creatorModal');
       const mgModal = document.getElementById('mgModal');
       const mgClientLabel = document.getElementById('mgClientLabel');
       const mgAccuracyEl = document.getElementById('mgAccuracy');
+
       const rngExp = document.getElementById('rngExp');
       const rngCon = document.getElementById('rngCon');
       const rngWarm = document.getElementById('rngWarm');
+      const rngSkin = document.getElementById('rngSkin');
+      const rngEyes = document.getElementById('rngEyes');
+      const rngPose = document.getElementById('rngPose');
       const valExp = document.getElementById('valExp');
       const valCon = document.getElementById('valCon');
       const valWarm = document.getElementById('valWarm');
+      const valSkin = document.getElementById('valSkin');
+      const valEyes = document.getElementById('valEyes');
+      const valPose = document.getElementById('valPose');
 
-      const achModal = document.getElementById('achModal');
-      const achList = document.getElementById('achList');
       const promoModal = document.getElementById('promoModal');
       const promoInput = document.getElementById('promoInput');
       const promoMsg = document.getElementById('promoMsg');
       const resetModal = document.getElementById('resetModal');
       const mainGrid = document.getElementById('mainGrid');
+      const mobileNav = document.getElementById('mobileNav');
       const navStudio = document.getElementById('navStudio');
       const navShop = document.getElementById('navShop');
+
+      let toastTimer = null;
+      function showToast(text) {
+        toastEl.textContent = text;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      /* ==========================================================
+         SCREEN NAVIGATION & MOBILE SWITCHER
+         ========================================================== */
+      function setStartScreenVisible(visible) {
+        inStartScreen = Boolean(visible);
+        startScreen.classList.toggle('hidden', !inStartScreen);
+        gameApp.classList.toggle('hidden', inStartScreen);
+        mobileNav.classList.toggle('visible-mobile', !inStartScreen);
+        if (!inStartScreen) {
+          renderAll();
+        }
+      }
+
+      document.getElementById('btnPlayStart').addEventListener('click', () => {
+        ensureAudio();
+        playSfx('click');
+        setStartScreenVisible(false);
+      });
+
+      document.getElementById('btnMenu').addEventListener('click', () => {
+        ensureAudio();
+        playSfx('click');
+        setStartScreenVisible(true);
+      });
+
+      document.getElementById('btnCreator').addEventListener('click', () => {
+        ensureAudio();
+        playSfx('click');
+        creatorModal.classList.add('open');
+      });
+
+      document.getElementById('btnCloseCreator').addEventListener('click', () => {
+        creatorModal.classList.remove('open');
+      });
+
+      document.getElementById('btnPromosStart').addEventListener('click', () => {
+        ensureAudio();
+        openPromoModal();
+      });
 
       function setMobileView(view) {
         const isShop = view === 'shop';
@@ -1298,16 +1572,9 @@
         setMobileView('shop');
       });
 
-      /* ================= TOAST ================= */
-      let toastTimer = null;
-      function showToast(text) {
-        toastEl.textContent = text;
-        toastEl.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
-      }
-
-      /* ================= ECONOMY MATH ================= */
+      /* ==========================================================
+         ECONOMY & PROGRESSION HELPERS
+         ========================================================== */
       function getUpgradeCost(item) {
         const lvl = safeNum(state.upgrades[item.id], 0);
         if (lvl >= item.max) return 0;
@@ -1316,24 +1583,25 @@
 
       function getIdleRate() {
         const baseIdle =
-          safeNum(state.upgrades.assistant, 0) * 1800 +
-          safeNum(state.upgrades.retoucher, 0) * 5500;
-        const levelMult = 1 + (safeNum(state.level, 1) - 1) * 0.12;
+          safeNum(state.upgrades.assistant, 0) * 2200 +
+          safeNum(state.upgrades.retoucher, 0) * 6500;
+        const levelMult = 1 + (safeNum(state.level, 1) - 1) * 0.14;
+        const roomMult = 1 + safeNum(state.upgrades.roomScale, 0) * 0.12;
         const eventMult = activeEvent ? activeEvent.mult : 1;
-        return Math.floor(baseIdle * levelMult * eventMult);
+        return Math.floor(baseIdle * levelMult * roomMult * eventMult);
       }
 
       function getXpNeeded(lvl) {
-        return Math.max(100, Math.floor(100 * Math.pow(1.28, Math.max(0, lvl - 1))));
+        return Math.max(100, Math.floor(100 * Math.pow(1.26, Math.max(0, lvl - 1))));
       }
 
       function getComboMultiplier() {
-        const charismaBonus = safeNum(state.upgrades.charisma, 0) * 0.05;
+        const charismaBonus = safeNum(state.upgrades.charisma, 0) * 0.06;
         return Number((1 + Math.min(2.5, safeNum(state.combo, 0) * (0.22 + charismaBonus))).toFixed(2));
       }
 
       function addXp(amount) {
-        const charismaMult = 1 + safeNum(state.upgrades.charisma, 0) * 0.2;
+        const charismaMult = 1 + safeNum(state.upgrades.charisma, 0) * 0.22;
         state.xp = safeNum(state.xp, 0) + safeNum(amount, 0) * charismaMult;
         let needed = getXpNeeded(state.level);
         let leveled = false;
@@ -1341,7 +1609,7 @@
           state.xp -= needed;
           state.level += 1;
           leveled = true;
-          const lvlBonus = state.level * 1200;
+          const lvlBonus = state.level * 1500;
           state.money += lvlBonus;
           spawnFloatingText(240, 110, `УР. ${state.level}! +${formatMoney(lvlBonus)}`, '#58a6d6');
           needed = getXpNeeded(state.level);
@@ -1352,25 +1620,9 @@
         }
       }
 
-      function checkGoalAndAchievements() {
-        if (!state.goalCelebrated && state.money >= STUDIO_GOAL) {
-          state.goalCelebrated = true;
-          playSfx('upgrade');
-          showToast('🏆 ЦЕЛЬ 10 000 000 ₸ ДОСТИГНУТА! Ты легенда Pixel Studio!');
-        }
-
-        for (const ach of ACHIEVEMENTS) {
-          if (!state.achievements.includes(ach.id) && ach.check(state)) {
-            state.achievements.push(ach.id);
-            state.money += ach.reward;
-            playSfx('upgrade');
-            showToast(`🏆 Достижение: ${ach.name} (+${formatMoney(ach.reward)})`);
-            spawnFloatingText(240, 85, `🏆 ${ach.name}! +${formatMoney(ach.reward)}`, '#f5b942');
-          }
-        }
-      }
-
-      /* ================= PARTICLES & FLOATING TEXT ================= */
+      /* ==========================================================
+         PARTICLES & FLOATING TEXT
+         ========================================================== */
       function spawnFloatingText(x, y, text, color = '#f5b942') {
         particles.push({
           x: safeNum(x, 240),
@@ -1400,14 +1652,17 @@
         }
       }
 
-      /* ================= ORDERS SYSTEM ================= */
+      /* ==========================================================
+         ORDERS SYSTEM (GENEROUS TIMERS & STEADY PAYOUTS)
+         ========================================================== */
       function createOrder() {
         const type = CLIENT_TYPES[Math.floor(Math.random() * CLIENT_TYPES.length)];
         const marketingLvl = safeNum(state.upgrades.marketing, 0);
         const flashLvl = safeNum(state.upgrades.flash, 0);
-        const levelScale = 1 + (safeNum(state.level, 1) - 1) * 0.14;
-        const marketingPayScale = 1 + marketingLvl * 0.12;
-        const patience = type.basePatience + flashLvl * 4 + marketingLvl * 1.5;
+        const roomLvl = safeNum(state.upgrades.roomScale, 0);
+        const levelScale = 1 + (safeNum(state.level, 1) - 1) * 0.15;
+        const marketingPayScale = 1 + marketingLvl * 0.14;
+        const patience = type.basePatience + flashLvl * 7 + roomLvl * 4 + marketingLvl * 5;
 
         return {
           id: nextOrderId++,
@@ -1418,7 +1673,10 @@
           target: {
             exp: type.target.exp + Math.floor((Math.random() - 0.5) * 14),
             con: type.target.con + Math.floor((Math.random() - 0.5) * 14),
-            warm: type.target.warm + Math.floor((Math.random() - 0.5) * 16)
+            warm: type.target.warm + Math.floor((Math.random() - 0.5) * 16),
+            skin: type.target.skin + Math.floor((Math.random() - 0.5) * 14),
+            eyes: type.target.eyes + Math.floor((Math.random() - 0.5) * 14),
+            pose: type.target.pose + Math.floor((Math.random() - 0.5) * 14)
           }
         };
       }
@@ -1435,37 +1693,34 @@
           orders.splice(idx, 1);
         }
 
-        const camMult = 1 + safeNum(state.upgrades.camera, 0) * 0.25;
+        const camMult = 1 + safeNum(state.upgrades.camera, 0) * 0.28;
         const rgbMult = 1 + safeNum(state.upgrades.rgbTubes, 0) * 0.35;
+        const roomMult = 1 + safeNum(state.upgrades.roomScale, 0) * 0.16;
         const tipMult =
           1 +
-          safeNum(state.upgrades.plant, 0) * 0.12 +
+          safeNum(state.upgrades.plant, 0) * 0.14 +
           safeNum(state.upgrades.neonSign, 0) * 0.25;
-        const starMult = 0.75 + starsEarned * 0.22;
+        const starMult = 0.8 + starsEarned * 0.22;
         const eventMult = activeEvent ? activeEvent.mult : 1;
         const comboMult = getComboMultiplier();
 
         const payout = Math.max(
-          100,
-          Math.floor(order.reward * camMult * rgbMult * tipMult * starMult * bonusMult * eventMult * comboMult)
+          150,
+          Math.floor(order.reward * camMult * rgbMult * roomMult * tipMult * starMult * bonusMult * eventMult * comboMult)
         );
 
         state.money += payout;
         state.stars += starsEarned;
         state.totalShots += 1;
-        if (starsEarned >= 5) {
-          state.fiveStarShots += 1;
-        }
         state.combo = Math.min(12, state.combo + 1);
 
-        addXp(order.type.xp * (0.7 + starsEarned * 0.12));
+        addXp(order.type.xp * (0.75 + starsEarned * 0.12));
 
         flashAlpha = 0.55;
         spawnFlashSparks(250, 175, 16);
         spawnFloatingText(250, 130, `+${formatMoney(payout)} (${starsEarned}⭐)`, '#58c27d');
         playSfx('shutter');
 
-        checkGoalAndAchievements();
         saveState();
         renderAll();
       }
@@ -1478,17 +1733,40 @@
           openMiniGame(order);
         } else {
           const lensStarsBonus = safeNum(state.upgrades.lens, 0) >= 2 ? 4 : 3;
-          completeOrder(order, lensStarsBonus, 0.9);
+          completeOrder(order, lensStarsBonus, 0.92);
         }
       }
 
-      /* ================= MINI-GAME ================= */
+      /* ==========================================================
+         PHOTO & PEOPLE RETOUCH EDITOR (- / + HOLD & AUTO)
+         ========================================================== */
+      const EDITOR_CONTROLS = {
+        exp: { input: rngExp, label: valExp },
+        con: { input: rngCon, label: valCon },
+        warm: { input: rngWarm, label: valWarm },
+        skin: { input: rngSkin, label: valSkin },
+        eyes: { input: rngEyes, label: valEyes },
+        pose: { input: rngPose, label: valPose }
+      };
+
+      function syncEditorLabels() {
+        for (const key of Object.keys(EDITOR_CONTROLS)) {
+          const ctrl = EDITOR_CONTROLS[key];
+          ctrl.label.textContent = String(Number(ctrl.input.value));
+        }
+      }
+
       function computeAccuracy() {
         const lensBonus = safeNum(state.upgrades.lens, 0) * 4;
-        const dExp = Math.abs(Number(rngExp.value) - mg.target.exp);
-        const dCon = Math.abs(Number(rngCon.value) - mg.target.con);
-        const dWarm = Math.abs(Number(rngWarm.value) - mg.target.warm);
-        const avgDiff = (dExp + dCon + dWarm) / 3;
+        const diffs = [
+          Math.abs(Number(rngExp.value) - mg.target.exp),
+          Math.abs(Number(rngCon.value) - mg.target.con),
+          Math.abs(Number(rngWarm.value) - mg.target.warm),
+          Math.abs(Number(rngSkin.value) - mg.target.skin),
+          Math.abs(Number(rngEyes.value) - mg.target.eyes),
+          Math.abs(Number(rngPose.value) - mg.target.pose)
+        ];
+        const avgDiff = diffs.reduce((a, b) => a + b, 0) / diffs.length;
         const rawAcc = Math.max(0, Math.min(100, 100 - avgDiff * 1.45 + lensBonus));
         return Math.round(rawAcc);
       }
@@ -1499,37 +1777,69 @@
         const exp = Number(rngExp.value);
         const con = Number(rngCon.value);
         const warm = Number(rngWarm.value);
+        const skin = Number(rngSkin.value);
+        const eyes = Number(rngEyes.value);
+        const pose = Number(rngPose.value);
 
         mgCtx.clearRect(0, 0, w, h);
         mgCtx.fillStyle = '#2d2226';
         mgCtx.fillRect(0, 0, w, h);
 
-        // Backdrop stripe
         mgCtx.fillStyle = mg.order ? mg.order.type.shirt : '#58a6d6';
-        mgCtx.fillRect(24, 18, w - 48, h - 36);
+        mgCtx.fillRect(20, 14, w - 40, h - 28);
 
-        // Simple pixel portrait subject
-        mgCtx.fillStyle = '#f2c69b';
-        mgCtx.fillRect(62, 34, 36, 36);
-        mgCtx.fillStyle = '#261b18';
-        mgCtx.fillRect(68, 46, 6, 6);
-        mgCtx.fillRect(86, 46, 6, 6);
+        const poseShiftX = Math.round(pose * 0.14);
+        const smileLift = pose > 10 ? -2 : 0;
+
+        // Torso
         mgCtx.fillStyle = '#58c27d';
-        mgCtx.fillRect(54, 70, 52, 30);
+        mgCtx.fillRect(54 + poseShiftX, 68, 52, 34);
+
+        // Head + skin retouch blend
+        const smoothSkin = skin > 0 ? Math.min(0.45, skin / 110) : 0;
+        mgCtx.fillStyle = '#f2c69b';
+        mgCtx.fillRect(62 + poseShiftX, 32, 36, 36);
+        if (smoothSkin > 0) {
+          mgCtx.fillStyle = `rgba(255, 224, 198, ${smoothSkin})`;
+          mgCtx.fillRect(63 + poseShiftX, 33, 34, 34);
+        }
+
+        // Eyes + sparkle retouch
+        mgCtx.fillStyle = '#261b18';
+        mgCtx.fillRect(68 + poseShiftX, 45, 6, 6);
+        mgCtx.fillRect(86 + poseShiftX, 45, 6, 6);
+        if (eyes > 5) {
+          const glow = Math.min(1, (eyes + 50) / 100);
+          mgCtx.fillStyle = `rgba(255, 255, 255, ${0.4 + glow * 0.6})`;
+          mgCtx.fillRect(69 + poseShiftX, 45, 2, 2);
+          mgCtx.fillRect(87 + poseShiftX, 45, 2, 2);
+        }
+
+        // Smile / pose
+        mgCtx.fillStyle = '#b8534a';
+        mgCtx.fillRect(75 + poseShiftX, 57 + smileLift, 10, 3);
+        if (pose > 8) {
+          mgCtx.fillRect(73 + poseShiftX, 56 + smileLift, 2, 2);
+          mgCtx.fillRect(85 + poseShiftX, 56 + smileLift, 2, 2);
+        }
 
         // Exposure tint
         if (exp !== 0) {
-          mgCtx.fillStyle = exp > 0 ? `rgba(255,248,210,${Math.min(0.45, exp / 110)})` : `rgba(10,12,24,${Math.min(0.55, Math.abs(exp) / 90)})`;
+          mgCtx.fillStyle = exp > 0
+            ? `rgba(255,248,210,${Math.min(0.45, exp / 110)})`
+            : `rgba(10,12,24,${Math.min(0.55, Math.abs(exp) / 90)})`;
           mgCtx.fillRect(0, 0, w, h);
         }
 
         // Warmth tint
         if (warm !== 0) {
-          mgCtx.fillStyle = warm > 0 ? `rgba(255,140,40,${Math.min(0.35, warm / 140)})` : `rgba(60,150,255,${Math.min(0.35, Math.abs(warm) / 140)})`;
+          mgCtx.fillStyle = warm > 0
+            ? `rgba(255,140,40,${Math.min(0.35, warm / 140)})`
+            : `rgba(60,150,255,${Math.min(0.35, Math.abs(warm) / 140)})`;
           mgCtx.fillRect(0, 0, w, h);
         }
 
-        // Contrast border/vignette effect
+        // Contrast border
         if (Math.abs(con) > 5) {
           mgCtx.strokeStyle = con > 0 ? 'rgba(255,255,255,0.45)' : 'rgba(180,180,180,0.25)';
           mgCtx.lineWidth = con > 0 ? 4 : 2;
@@ -1541,39 +1851,96 @@
         mgAccuracyEl.style.color = acc >= 80 ? '#58c27d' : acc >= 55 ? '#f5b942' : '#e05252';
       }
 
+      function stepEditorControl(key, dir) {
+        const ctrl = EDITOR_CONTROLS[key];
+        if (!ctrl) return;
+        const cur = Number(ctrl.input.value);
+        const min = Number(ctrl.input.min);
+        const max = Number(ctrl.input.max);
+        const next = Math.max(min, Math.min(max, cur + dir));
+        ctrl.input.value = String(next);
+        syncEditorLabels();
+        drawMiniGamePreview();
+        playSfx('click');
+      }
+
+      let holdTimeout = null;
+      let holdInterval = null;
+
+      function stopHoldStepper() {
+        clearTimeout(holdTimeout);
+        clearInterval(holdInterval);
+        holdTimeout = null;
+        holdInterval = null;
+      }
+
+      document.querySelectorAll('.step-btn').forEach(btn => {
+        const key = btn.dataset.stepTarget;
+        const dir = Number(btn.dataset.stepDir || 1);
+
+        const beginHold = (e) => {
+          e.preventDefault();
+          ensureAudio();
+          stopHoldStepper();
+          stepEditorControl(key, dir);
+          holdTimeout = setTimeout(() => {
+            holdInterval = setInterval(() => {
+              stepEditorControl(key, dir);
+            }, 85);
+          }, 340);
+        };
+
+        btn.addEventListener('pointerdown', beginHold);
+        btn.addEventListener('pointerup', stopHoldStepper);
+        btn.addEventListener('pointerleave', stopHoldStepper);
+        btn.addEventListener('pointercancel', stopHoldStepper);
+      });
+
+      window.addEventListener('pointerup', stopHoldStepper);
+
+      document.getElementById('btnMgAuto').addEventListener('click', () => {
+        if (!mg.active) return;
+        ensureAudio();
+        const jitter = () => Math.floor((Math.random() - 0.5) * 6);
+        for (const key of Object.keys(EDITOR_CONTROLS)) {
+          const targetVal = safeNum(mg.target[key], 0);
+          const clamped = Math.max(-50, Math.min(50, targetVal + jitter()));
+          EDITOR_CONTROLS[key].input.value = String(clamped);
+        }
+        syncEditorLabels();
+        drawMiniGamePreview();
+        playSfx('upgrade');
+      });
+
       function openMiniGame(order) {
         mg.active = true;
         mg.order = order;
         mg.target = { ...order.target };
 
-        rngExp.value = 0;
-        rngCon.value = 0;
-        rngWarm.value = 0;
-        valExp.textContent = '0';
-        valCon.textContent = '0';
-        valWarm.textContent = '0';
+        for (const key of Object.keys(EDITOR_CONTROLS)) {
+          EDITOR_CONTROLS[key].input.value = '0';
+        }
+        syncEditorLabels();
 
-        mgClientLabel.textContent = `${order.type.icon} ${order.type.name} • Цель: Эксп ${mg.target.exp}, Контр ${mg.target.con}, Тепло ${mg.target.warm}`;
+        mgClientLabel.textContent = `${order.type.icon} ${order.type.name} • Эксп ${mg.target.exp}, Контр ${mg.target.con}, Тепло ${mg.target.warm}, Кожа ${mg.target.skin}, Глаза ${mg.target.eyes}, Поза ${mg.target.pose}`;
         drawMiniGamePreview();
         mgModal.classList.add('open');
         playSfx('click');
       }
 
       function closeMiniGame() {
+        stopHoldStepper();
         mg.active = false;
         mg.order = null;
         mgModal.classList.remove('open');
       }
 
-      [rngExp, rngCon, rngWarm].forEach((input, index) => {
-        input.addEventListener('input', () => {
-          const v = input.value;
-          if (index === 0) valExp.textContent = v;
-          if (index === 1) valCon.textContent = v;
-          if (index === 2) valWarm.textContent = v;
+      for (const key of Object.keys(EDITOR_CONTROLS)) {
+        EDITOR_CONTROLS[key].input.addEventListener('input', () => {
+          syncEditorLabels();
           drawMiniGamePreview();
         });
-      });
+      }
 
       document.getElementById('btnMgDone').addEventListener('click', () => {
         if (!mg.active || !mg.order) return;
@@ -1594,18 +1961,16 @@
         if (!mg.active || !mg.order) return;
         const order = mg.order;
         closeMiniGame();
-        completeOrder(order, 2, 0.75);
+        completeOrder(order, 2, 0.78);
       });
 
-      /* ================= PROMO CODE MODAL (MALIKA TOP -> 500 000 ₸) ================= */
+      /* ==========================================================
+         PROMO CODES (ONE-TIME PER CODE)
+         ========================================================== */
       function openPromoModal() {
         promoInput.value = '';
-        if (state.promoUsed) {
-          promoMsg.textContent = 'Промокод «Малика Топ» уже активирован!';
-          promoMsg.style.color = '#f5b942';
-        } else {
-          promoMsg.textContent = '';
-        }
+        promoMsg.textContent = '';
+        promoMsg.style.color = '#f5b942';
         promoModal.classList.add('open');
         setTimeout(() => promoInput.focus(), 40);
         playSfx('click');
@@ -1623,31 +1988,38 @@
           playSfx('error');
           return;
         }
-        if (state.promoUsed) {
-          promoMsg.textContent = 'Промокод уже был использован!';
+
+        if (!Object.prototype.hasOwnProperty.call(PROMO_CODES, entered)) {
+          promoMsg.textContent = 'Неверный промокод!';
+          promoMsg.style.color = '#e05252';
+          playSfx('error');
+          return;
+        }
+
+        if (!Array.isArray(state.usedPromos)) {
+          state.usedPromos = [];
+        }
+
+        if (state.usedPromos.includes(entered)) {
+          promoMsg.textContent = 'Промокод уже активирован!';
           promoMsg.style.color = '#f5b942';
           playSfx('error');
           return;
         }
-        if (entered === PROMO_CODE) {
-          state.promoUsed = true;
-          state.money += PROMO_REWARD;
-          flashAlpha = 0.65;
-          spawnFlashSparks(135, 175, 20);
-          spawnFloatingText(135, 120, `+${formatMoney(PROMO_REWARD)}!`, '#58c27d');
-          playSfx('upgrade');
-          checkGoalAndAchievements();
-          saveState();
-          renderAll();
-          promoMsg.textContent = `Успешно! Начислено +${formatMoney(PROMO_REWARD)}!`;
-          promoMsg.style.color = '#58c27d';
-          showToast(`🎁 Промокод активирован! +${formatMoney(PROMO_REWARD)}`);
-          setTimeout(closePromoModal, 750);
-        } else {
-          promoMsg.textContent = 'Неверный промокод!';
-          promoMsg.style.color = '#e05252';
-          playSfx('error');
-        }
+
+        const reward = PROMO_CODES[entered];
+        state.usedPromos.push(entered);
+        state.money += reward;
+        flashAlpha = 0.65;
+        spawnFlashSparks(135, 175, 20);
+        spawnFloatingText(135, 120, `+${formatMoney(reward)}!`, '#58c27d');
+        playSfx('upgrade');
+        saveState();
+        renderAll();
+        promoMsg.textContent = `Активировано! +${formatMoney(reward)}`;
+        promoMsg.style.color = '#58c27d';
+        showToast(`🎁 +${formatMoney(reward)}`);
+        setTimeout(closePromoModal, 700);
       }
 
       document.getElementById('btnPromoApply').addEventListener('click', applyPromoCode);
@@ -1656,30 +2028,55 @@
         if (e.key === 'Enter') applyPromoCode();
       });
 
-      /* ================= CANVAS PIXEL STUDIO RENDERER ================= */
-      function drawPixelRect(x, y, w, h, color) {
-        ctx.fillStyle = color;
-        ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+      /* ==========================================================
+         2D PIXEL STUDIO CANVAS RENDERER (480x300)
+         ========================================================== */
+      function drawPixelRect(targetCtx, x, y, w, h, color) {
+        targetCtx.fillStyle = color;
+        targetCtx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
       }
 
-      function drawStudio() {
-        const w = canvas.width;
-        const h = canvas.height;
+      function renderStudioScene(targetCtx, includeInteractiveExtras) {
+        const w = targetCtx.canvas.width;
+        const h = targetCtx.canvas.height;
         const bg = BACKGROUNDS.find(b => b.id === state.activeBg) || BACKGROUNDS[0];
+        const roomLvl = safeNum(state.upgrades.roomScale, 0);
 
-        ctx.clearRect(0, 0, w, h);
+        targetCtx.clearRect(0, 0, w, h);
 
-        // Wall
-        drawPixelRect(0, 0, w, 195, bg.wall);
+        // Wall + vertical stripes
+        drawPixelRect(targetCtx, 0, 0, w, 195, bg.wall);
         for (let x = 0; x < w; x += 24) {
-          drawPixelRect(x, 0, 2, 195, bg.wall2);
+          drawPixelRect(targetCtx, x, 0, 2, 195, bg.wall2);
         }
 
-        // Loft bricks detail
+        // Room expansion wall details
+        if (roomLvl >= 1) {
+          drawPixelRect(targetCtx, 0, 184, w, 11, '#3b2822');
+          drawPixelRect(targetCtx, 0, 184, w, 2, 'rgba(255,255,255,0.14)');
+        }
+        if (roomLvl >= 2) {
+          drawPixelRect(targetCtx, 68, 52, 26, 36, '#262626');
+          drawPixelRect(targetCtx, 72, 56, 18, 28, '#fff7d6');
+          drawPixelRect(targetCtx, 80, 88, 3, 24, '#3a3a3a');
+        }
+        if (roomLvl >= 3) {
+          drawPixelRect(targetCtx, 116, 38, 28, 36, '#221714');
+          drawPixelRect(targetCtx, 120, 42, 20, 28, '#58a6d6');
+          drawPixelRect(targetCtx, 152, 38, 28, 36, '#221714');
+          drawPixelRect(targetCtx, 156, 42, 20, 28, '#f5b942');
+        }
+        if (roomLvl >= 4) {
+          drawPixelRect(targetCtx, 224, 24, 96, 14, '#8c2d3b');
+          drawPixelRect(targetCtx, 228, 38, 8, 146, '#6e212c');
+          drawPixelRect(targetCtx, 308, 38, 8, 146, '#6e212c');
+        }
+
+        // Loft bricks
         if (bg.id === 'loft') {
           for (let y = 16; y < 180; y += 16) {
             for (let x = (y % 32 === 0 ? 8 : 20); x < w - 20; x += 44) {
-              drawPixelRect(x, y, 22, 7, '#5c3226');
+              drawPixelRect(targetCtx, x, y, 22, 7, '#5c3226');
             }
           }
         }
@@ -1687,147 +2084,154 @@
         // Window with day/night cycle
         const nightFactor = 0.5 - 0.5 * Math.cos(dayTime * Math.PI * 2);
         const skyColor = nightFactor > 0.55 ? '#161b38' : '#7ec8eb';
-        drawPixelRect(330, 28, 96, 76, '#2b1d19');
-        drawPixelRect(336, 34, 84, 64, skyColor);
+        drawPixelRect(targetCtx, 330, 28, 96, 76, '#2b1d19');
+        drawPixelRect(targetCtx, 336, 34, 84, 64, skyColor);
         if (nightFactor > 0.55) {
-          drawPixelRect(354, 48, 3, 3, '#fff9c4');
-          drawPixelRect(392, 62, 3, 3, '#fff9c4');
-          drawPixelRect(374, 42, 8, 8, '#fff59d');
+          drawPixelRect(targetCtx, 354, 48, 3, 3, '#fff9c4');
+          drawPixelRect(targetCtx, 392, 62, 3, 3, '#fff9c4');
+          drawPixelRect(targetCtx, 374, 42, 8, 8, '#fff59d');
         } else {
-          drawPixelRect(390, 44, 12, 12, '#ffe066');
+          drawPixelRect(targetCtx, 390, 44, 12, 12, '#ffe066');
         }
-        drawPixelRect(376, 34, 4, 64, '#2b1d19');
-        drawPixelRect(336, 64, 84, 4, '#2b1d19');
+        drawPixelRect(targetCtx, 376, 34, 4, 64, '#2b1d19');
+        drawPixelRect(targetCtx, 336, 64, 84, 4, '#2b1d19');
 
         // Decor: Neon sign
         if (safeNum(state.upgrades.neonSign, 0) > 0) {
           const pulse = 0.75 + 0.25 * Math.sin(animTime * 5);
-          drawPixelRect(175, 32, 126, 28, '#191124');
-          ctx.fillStyle = pulse > 0.85 ? '#ff5ca8' : '#58e8ff';
-          ctx.font = '8px "Press Start 2P", monospace';
-          ctx.fillText('RAW STUDIO', 184, 49);
+          drawPixelRect(targetCtx, 186, 82, 126, 28, '#191124');
+          targetCtx.fillStyle = pulse > 0.85 ? '#ff5ca8' : '#58e8ff';
+          targetCtx.font = '8px "Press Start 2P", monospace';
+          targetCtx.fillText('RAW STUDIO', 195, 99);
         }
 
         // Decor: RGB tubes
         if (safeNum(state.upgrades.rgbTubes, 0) > 0) {
           const shift = Math.floor(animTime * 40) % 360;
-          ctx.fillStyle = `hsl(${shift}, 90%, 60%)`;
-          ctx.fillRect(28, 36, 8, 96);
-          ctx.fillStyle = `hsl(${(shift + 140) % 360}, 90%, 60%)`;
-          ctx.fillRect(44, 36, 8, 96);
+          targetCtx.fillStyle = `hsl(${shift}, 90%, 60%)`;
+          targetCtx.fillRect(22, 36, 8, 96);
+          targetCtx.fillStyle = `hsl(${(shift + 140) % 360}, 90%, 60%)`;
+          targetCtx.fillRect(38, 36, 8, 96);
         }
 
         // Floor
-        drawPixelRect(0, 195, w, h - 195, bg.floor);
+        drawPixelRect(targetCtx, 0, 195, w, h - 195, bg.floor);
         for (let y = 195; y < h; y += 16) {
-          drawPixelRect(0, y, w, 2, bg.floor2);
+          drawPixelRect(targetCtx, 0, y, w, 2, bg.floor2);
+        }
+
+        // Room expansion floor rug & sofa
+        if (roomLvl >= 1) {
+          drawPixelRect(targetCtx, 170, 212, 175, 42, '#7d3a3a');
+          drawPixelRect(targetCtx, 174, 216, 167, 34, '#a64d4d');
+        }
+        if (roomLvl >= 2) {
+          drawPixelRect(targetCtx, 22, 216, 64, 24, '#3c5878');
+          drawPixelRect(targetCtx, 22, 206, 64, 12, '#4d6f96');
         }
 
         // Decor: Plant
         if (safeNum(state.upgrades.plant, 0) > 0) {
-          drawPixelRect(432, 168, 26, 28, '#a64d32');
-          drawPixelRect(429, 164, 32, 6, '#bd5b3d');
+          drawPixelRect(targetCtx, 434, 168, 26, 28, '#a64d32');
+          drawPixelRect(targetCtx, 431, 164, 32, 6, '#bd5b3d');
           const sway = Math.round(Math.sin(animTime * 2.5) * 2);
-          drawPixelRect(435 + sway, 142, 20, 22, '#3d9956');
-          drawPixelRect(440 + sway, 134, 10, 12, '#58c27d');
+          drawPixelRect(targetCtx, 437 + sway, 142, 20, 22, '#3d9956');
+          drawPixelRect(targetCtx, 442 + sway, 134, 10, 12, '#58c27d');
         }
 
-        // Photographer character (left-center)
+        // Photographer
         const bob = Math.round(Math.sin(animTime * 4) * 2);
         const px = 112;
         const py = 136 + bob;
-        photogHitbox = { x: px - 6, y: py - 8, w: 48, h: 76 };
-
-        // Shadow
-        drawPixelRect(px + 2, 204, 34, 7, 'rgba(0,0,0,0.35)');
-        // Legs
-        drawPixelRect(px + 8, py + 38, 8, 22, '#28354a');
-        drawPixelRect(px + 20, py + 38, 8, 22, '#28354a');
-        // Hoodie / Jacket
-        drawPixelRect(px + 5, py + 18, 26, 22, '#e07a38');
-        // Head
-        drawPixelRect(px + 8, py, 20, 18, '#f5c79e');
-        // Hair
-        drawPixelRect(px + 7, py - 3, 22, 6, '#362219');
-        // Eyes
-        drawPixelRect(px + 13, py + 8, 3, 4, '#18100d');
-        drawPixelRect(px + 22, py + 8, 3, 4, '#18100d');
-        // Camera held up
-        drawPixelRect(px + 22, py + 15, 16, 11, '#262626');
-        drawPixelRect(px + 35, py + 17, 5, 7, '#58a6d6');
-
-        // Small secret badge above photographer
-        if (!state.promoUsed) {
-          const tagY = py - 18 + Math.round(Math.sin(animTime * 6) * 2);
-          drawPixelRect(px + 4, tagY, 28, 12, '#261b18');
-          ctx.fillStyle = '#f5b942';
-          ctx.font = '7px "Press Start 2P", monospace';
-          ctx.fillText('🎁', px + 11, tagY + 9);
+        if (includeInteractiveExtras) {
+          photogHitbox = { x: px - 6, y: py - 8, w: 48, h: 76 };
         }
 
-        // Active clients on right side (clickable for quick shoot)
-        clientHitboxes = [];
+        drawPixelRect(targetCtx, px + 2, 204, 34, 7, 'rgba(0,0,0,0.35)');
+        drawPixelRect(targetCtx, px + 8, py + 38, 8, 22, '#28354a');
+        drawPixelRect(targetCtx, px + 20, py + 38, 8, 22, '#28354a');
+        drawPixelRect(targetCtx, px + 5, py + 18, 26, 22, '#e07a38');
+        drawPixelRect(targetCtx, px + 8, py, 20, 18, '#f5c79e');
+        drawPixelRect(targetCtx, px + 7, py - 3, 22, 6, '#362219');
+        drawPixelRect(targetCtx, px + 13, py + 8, 3, 4, '#18100d');
+        drawPixelRect(targetCtx, px + 22, py + 8, 3, 4, '#18100d');
+        drawPixelRect(targetCtx, px + 22, py + 15, 16, 11, '#262626');
+        drawPixelRect(targetCtx, px + 35, py + 17, 5, 7, '#58a6d6');
+
+        // Active clients
+        if (includeInteractiveExtras) {
+          clientHitboxes = [];
+        }
         orders.forEach((order, i) => {
           const cx = 235 + i * 74;
           const cy = 142 + Math.round(Math.sin(animTime * 3.5 + i * 1.4) * 2);
           if (cx + 36 > w - 10) return;
 
-          clientHitboxes.push({
-            orderId: order.id,
-            x: cx - 4,
-            y: cy - 16,
-            w: 44,
-            h: 82
-          });
+          if (includeInteractiveExtras) {
+            clientHitboxes.push({
+              orderId: order.id,
+              x: cx - 4,
+              y: cy - 16,
+              w: 44,
+              h: 82
+            });
+          }
 
-          drawPixelRect(cx + 2, 206, 30, 6, 'rgba(0,0,0,0.32)');
-          drawPixelRect(cx + 8, cy + 36, 6, 20, '#2c2c38');
-          drawPixelRect(cx + 18, cy + 36, 6, 20, '#2c2c38');
-          drawPixelRect(cx + 5, cy + 16, 22, 22, order.type.shirt);
-          drawPixelRect(cx + 7, cy, 18, 16, '#f2c69b');
-          drawPixelRect(cx + 11, cy + 6, 3, 3, '#18100d');
-          drawPixelRect(cx + 18, cy + 6, 3, 3, '#18100d');
+          drawPixelRect(targetCtx, cx + 2, 206, 30, 6, 'rgba(0,0,0,0.32)');
+          drawPixelRect(targetCtx, cx + 8, cy + 36, 6, 20, '#2c2c38');
+          drawPixelRect(targetCtx, cx + 18, cy + 36, 6, 20, '#2c2c38');
+          drawPixelRect(targetCtx, cx + 5, cy + 16, 22, 22, order.type.shirt);
+          drawPixelRect(targetCtx, cx + 7, cy, 18, 16, '#f2c69b');
+          drawPixelRect(targetCtx, cx + 11, cy + 6, 3, 3, '#18100d');
+          drawPixelRect(targetCtx, cx + 18, cy + 6, 3, 3, '#18100d');
 
-          // Icon badge above client
-          drawPixelRect(cx + 4, cy - 18, 24, 14, '#1b1412');
-          ctx.font = '8px "Press Start 2P", monospace';
-          ctx.fillStyle = '#f8ecd9';
-          ctx.fillText(order.type.icon, cx + 8, cy - 8);
+          drawPixelRect(targetCtx, cx + 4, cy - 18, 24, 14, '#1b1412');
+          targetCtx.font = '8px "Press Start 2P", monospace';
+          targetCtx.fillStyle = '#f8ecd9';
+          targetCtx.fillText(order.type.icon, cx + 8, cy - 8);
         });
 
-        // Night overlay tint on studio
         if (nightFactor > 0.35) {
-          ctx.fillStyle = `rgba(12, 16, 36, ${(nightFactor - 0.35) * 0.32})`;
-          ctx.fillRect(0, 0, w, h);
+          targetCtx.fillStyle = `rgba(12, 16, 36, ${(nightFactor - 0.35) * 0.32})`;
+          targetCtx.fillRect(0, 0, w, h);
         }
 
-        // Flash sparks
-        for (const sp of flashSparks) {
-          ctx.fillStyle = sp.color;
-          ctx.fillRect(Math.round(sp.x), Math.round(sp.y), sp.size, sp.size);
-        }
+        if (includeInteractiveExtras) {
+          for (const sp of flashSparks) {
+            targetCtx.fillStyle = sp.color;
+            targetCtx.fillRect(Math.round(sp.x), Math.round(sp.y), sp.size, sp.size);
+          }
 
-        // Camera flash burst
-        if (flashAlpha > 0.01) {
-          ctx.fillStyle = `rgba(255, 250, 220, ${flashAlpha})`;
-          ctx.fillRect(0, 0, w, h);
-        }
+          if (flashAlpha > 0.01) {
+            targetCtx.fillStyle = `rgba(255, 250, 220, ${flashAlpha})`;
+            targetCtx.fillRect(0, 0, w, h);
+          }
 
-        // Floating text popups
-        for (const p of particles) {
-          const alpha = Math.max(0, Math.min(1, p.life / p.maxLife));
-          ctx.save();
-          ctx.globalAlpha = alpha;
-          ctx.font = '8px "Press Start 2P", monospace';
-          ctx.fillStyle = '#0e0908';
-          ctx.fillText(p.text, Math.round(p.x) + 1, Math.round(p.y) + 1);
-          ctx.fillStyle = p.color;
-          ctx.fillText(p.text, Math.round(p.x), Math.round(p.y));
-          ctx.restore();
+          for (const p of particles) {
+            const alpha = Math.max(0, Math.min(1, p.life / p.maxLife));
+            targetCtx.save();
+            targetCtx.globalAlpha = alpha;
+            targetCtx.font = '8px "Press Start 2P", monospace';
+            targetCtx.fillStyle = '#0e0908';
+            targetCtx.fillText(p.text, Math.round(p.x) + 1, Math.round(p.y) + 1);
+            targetCtx.fillStyle = p.color;
+            targetCtx.fillText(p.text, Math.round(p.x), Math.round(p.y));
+            targetCtx.restore();
+          }
         }
       }
 
-      /* ================= CANVAS POINTER & TOUCH INTERACTION ================= */
+      function drawStudio() {
+        if (inStartScreen) {
+          renderStudioScene(startBgCtx, false);
+        } else {
+          renderStudioScene(ctx, true);
+        }
+      }
+
+      /* ==========================================================
+         SCALED CANVAS POINTER & TOUCH INTERACTION
+         ========================================================== */
       function getCanvasCoords(evt) {
         const rect = canvas.getBoundingClientRect();
         if (!rect.width || !rect.height) return { x: 0, y: 0 };
@@ -1859,7 +2263,7 @@
         if (hitClient) {
           const order = orders.find(o => o.id === hitClient.orderId);
           if (order) {
-            const quickBonus = 250 * Math.max(1, state.level);
+            const quickBonus = 300 * Math.max(1, state.level);
             state.money += quickBonus;
             spawnFloatingText(pt.x, pt.y - 12, `+${formatMoney(quickBonus)}`, '#f5b942');
             startOrderShot(order.id);
@@ -1887,7 +2291,9 @@
         handleCanvasPress(evt);
       });
 
-      /* ================= UI RENDERING ================= */
+      /* ==========================================================
+         UI RENDERERS
+         ========================================================== */
       function renderHud() {
         const needed = getXpNeeded(state.level);
         const xpPct = Math.max(0, Math.min(100, (state.xp / needed) * 100));
@@ -1899,15 +2305,12 @@
         hudStars.textContent = String(Math.floor(safeNum(state.stars, 0)));
         hudCombo.textContent = getComboMultiplier().toFixed(1);
 
-        const goalProgress = Math.max(0, Math.min(100, (state.money / STUDIO_GOAL) * 100));
-        goalFill.style.width = `${goalProgress}%`;
-        goalPct.textContent = `${goalProgress.toFixed(1)}%`;
-
-        const spentUpgrades = getSpentOnUpgrades(state);
-        upgradesSumText.textContent = `Улучшения: ${formatMoney(spentUpgrades)} / ${formatMoney(TOTAL_UPGRADES_COST)}`;
+        const pct = getUpgradeProgressPercent(state);
+        upgradeFill.style.width = `${pct}%`;
+        upgradePctText.textContent = `${pct}%`;
 
         idleRateEl.textContent = `+${formatMoney(getIdleRate())}/с`;
-        btnToggleEdit.textContent = state.editEnabled ? '🎚 ОБРАБОТКА: ВКЛ' : '🎚 ОБРАБОТКА: ВЫКЛ';
+        btnToggleEdit.textContent = state.editEnabled ? '🎚 РЕДАКТОР: ВКЛ' : '🎚 РЕДАКТОР: ВЫКЛ';
         btnMute.textContent = state.muted ? '🔇' : '🔊';
       }
 
@@ -1933,7 +2336,6 @@
               state.activeBg = bg.id;
               playSfx('upgrade');
               spawnFloatingText(240, 120, `Фон «${bg.name}»!`, '#f5b942');
-              checkGoalAndAchievements();
               saveState();
               renderAll();
             }
@@ -1957,7 +2359,7 @@
 
           const meta = document.createElement('div');
           meta.className = 'order-meta';
-          meta.textContent = `Терпение: ${Math.ceil(order.patience)}с • +${order.type.xp} XP`;
+          meta.textContent = `Время: ${Math.ceil(order.patience)}с • +${order.type.xp} XP`;
 
           const bar = document.createElement('div');
           bar.className = 'patience-bar';
@@ -2017,7 +2419,6 @@
               state.upgrades[item.id] = curLvl + 1;
               playSfx('upgrade');
               spawnFloatingText(240, 125, `${item.name} УР.${state.upgrades[item.id]}!`, '#f5b942');
-              checkGoalAndAchievements();
               saveState();
               renderAll();
             }
@@ -2028,23 +2429,6 @@
         }
       }
 
-      function renderAchievements() {
-        achList.innerHTML = '';
-        for (const ach of ACHIEVEMENTS) {
-          const done = state.achievements.includes(ach.id);
-          const div = document.createElement('div');
-          div.className = `ach-item ${done ? 'done' : ''}`;
-          div.innerHTML = `
-            <div>
-              <div style="color:${done ? '#f5b942' : '#f8ecd9'};margin-bottom:3px;">${done ? '🏆' : '🔒'} ${ach.name}</div>
-              <div style="color:#b89f8d;">${ach.desc}</div>
-            </div>
-            <div style="color:#58c27d;white-space:nowrap;">+${formatMoney(ach.reward)}</div>
-          `;
-          achList.appendChild(div);
-        }
-      }
-
       function renderAll() {
         renderHud();
         renderBackgrounds();
@@ -2052,7 +2436,9 @@
         renderShop();
       }
 
-      /* ================= CONTROLS & MODALS ================= */
+      /* ==========================================================
+         CONTROLS & MODAL DISMISSALS
+         ========================================================== */
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           currentTab = btn.dataset.tab;
@@ -2074,16 +2460,6 @@
         playSfx('click');
         saveState();
         renderHud();
-      });
-
-      document.getElementById('btnAch').addEventListener('click', () => {
-        renderAchievements();
-        achModal.classList.add('open');
-        playSfx('click');
-      });
-
-      document.getElementById('btnCloseAch').addEventListener('click', () => {
-        achModal.classList.remove('open');
       });
 
       document.getElementById('btnReset').addEventListener('click', () => {
@@ -2110,7 +2486,7 @@
         renderAll();
       });
 
-      [mgModal, achModal, promoModal, resetModal].forEach(backdrop => {
+      [creatorModal, mgModal, promoModal, resetModal].forEach(backdrop => {
         backdrop.addEventListener('click', (e) => {
           if (e.target === backdrop) {
             if (backdrop === mgModal) closeMiniGame();
@@ -2122,19 +2498,21 @@
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           if (mg.active) closeMiniGame();
-          achModal.classList.remove('open');
+          creatorModal.classList.remove('open');
           promoModal.classList.remove('open');
           resetModal.classList.remove('open');
         }
       });
 
-      /* ================= MAIN GAME LOOP ================= */
+      /* ==========================================================
+         CLAMPED GAME LOOP (<= 0.1s DELTA-TIME)
+         ========================================================== */
       function update(dt) {
         animTime += dt;
         dayTime = (dayTime + dt * 0.012) % 1;
         flashAlpha = Math.max(0, flashAlpha - dt * 1.9);
 
-        // Passive income
+        // Passive staff income
         const rate = getIdleRate();
         if (rate > 0) {
           idleAccum += rate * dt;
@@ -2142,22 +2520,18 @@
             const whole = Math.floor(idleAccum);
             idleAccum -= whole;
             state.money += whole;
-            checkGoalAndAchievements();
             hudMoney.textContent = formatMoney(state.money);
-            const goalProgress = Math.max(0, Math.min(100, (state.money / STUDIO_GOAL) * 100));
-            goalFill.style.width = `${goalProgress}%`;
-            goalPct.textContent = `${goalProgress.toFixed(1)}%`;
           }
         }
 
-        // Random events
+        // Random studio events
         if (activeEvent) {
           activeEvent.remaining -= dt;
           eventTimer.textContent = `${Math.max(0, Math.ceil(activeEvent.remaining))}с`;
           if (activeEvent.remaining <= 0) {
             activeEvent = null;
             eventBanner.classList.remove('active');
-            eventCooldown = 26;
+            eventCooldown = 28;
             renderHud();
           }
         } else {
@@ -2175,7 +2549,7 @@
 
         // Orders patience & spawning
         const marketingLvl = safeNum(state.upgrades.marketing, 0);
-        const speedMult = (activeEvent && activeEvent.id === 'rush' ? 1.6 : 1) * (1 + marketingLvl * 0.1);
+        const speedMult = (activeEvent && activeEvent.id === 'rush' ? 1.55 : 1) * (1 + marketingLvl * 0.1);
 
         let ordersChanged = false;
         for (let i = orders.length - 1; i >= 0; i--) {
@@ -2193,7 +2567,7 @@
           orderSpawnTimer -= dt * speedMult;
           if (orderSpawnTimer <= 0) {
             orders.push(createOrder());
-            orderSpawnTimer = Math.max(1.5, 3.6 - marketingLvl * 0.22);
+            orderSpawnTimer = Math.max(1.4, 3.2 - marketingLvl * 0.2);
             ordersChanged = true;
           }
         }
@@ -2202,7 +2576,6 @@
           renderOrders();
           renderHud();
         } else {
-          // Update patience bars smoothly without rebuilding DOM nodes
           const fills = ordersListEl.querySelectorAll('.patience-fill');
           const metas = ordersListEl.querySelectorAll('.order-meta');
           orders.forEach((o, idx) => {
@@ -2212,12 +2585,12 @@
               fills[idx].style.background = p < 35 ? '#e05252' : p < 65 ? '#f5b942' : '#58c27d';
             }
             if (metas[idx]) {
-              metas[idx].textContent = `Терпение: ${Math.ceil(o.patience)}с • +${o.type.xp} XP`;
+              metas[idx].textContent = `Время: ${Math.ceil(o.patience)}с • +${o.type.xp} XP`;
             }
           });
         }
 
-        // Particles & sparks
+        // Particles & flash sparks
         for (let i = particles.length - 1; i >= 0; i--) {
           particles[i].y += particles[i].vy * dt;
           particles[i].life -= dt;
@@ -2242,13 +2615,12 @@
         requestAnimationFrame(loop);
       }
 
-      // Periodic auto-save
+      // Auto-save on interval and lifecycle exit
       setInterval(saveState, 10000);
       window.addEventListener('pagehide', saveState);
       window.addEventListener('beforeunload', saveState);
 
       ensureInitialOrders();
-      checkGoalAndAchievements();
       renderAll();
       drawStudio();
       requestAnimationFrame(loop);
