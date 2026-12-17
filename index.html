@@ -46,6 +46,10 @@
       overflow-x: hidden;
     }
 
+    .hidden {
+      display: none !important;
+    }
+
     .pixel-box {
       background: var(--bg-panel);
       border: 4px solid var(--border-dark);
@@ -110,10 +114,6 @@
       background: var(--bg-dark);
     }
 
-    .start-screen.hidden {
-      display: none;
-    }
-
     #startBgCanvas {
       position: absolute;
       inset: 0;
@@ -128,7 +128,7 @@
     .start-scrim {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 45%, rgba(16, 11, 9, 0.58), rgba(10, 7, 6, 0.84));
+      background: radial-gradient(circle at 50% 45%, rgba(16, 11, 9, 0.56), rgba(10, 7, 6, 0.84));
       z-index: 1;
       pointer-events: none;
     }
@@ -151,6 +151,12 @@
       font-size: 9px;
     }
 
+    .start-top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .btn-creator {
       background: #3d2c4a;
       color: var(--text-main);
@@ -165,7 +171,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 16px;
+      gap: 14px;
       margin: auto 0;
     }
 
@@ -187,7 +193,7 @@
       flex-direction: column;
       gap: 10px;
       width: 100%;
-      max-width: 280px;
+      max-width: 290px;
     }
 
     .btn-play-start {
@@ -204,8 +210,15 @@
       min-height: 44px;
     }
 
+    .btn-saves-start {
+      background: #2f4d6b;
+      color: var(--text-main);
+      font-size: 8px;
+      min-height: 44px;
+    }
+
     .start-bottom-spacer {
-      height: 12px;
+      height: 10px;
       z-index: 2;
     }
 
@@ -291,6 +304,7 @@
     .stat-money { color: var(--accent-green); }
     .stat-stars { color: var(--accent-gold); }
     .stat-combo { color: var(--accent-purple); }
+    .stat-diff { color: var(--accent-blue); }
 
     .hud-actions {
       display: flex;
@@ -298,7 +312,7 @@
       gap: 6px;
     }
 
-    /* STUDIO UPGRADE PROGRESS (0% - 100% OUT OF 5 555 555 ₸) */
+    /* STUDIO UPGRADE PROGRESS (0% - 100% OUT OF 13 333 333 ₸) */
     .upgrade-strip {
       display: flex;
       flex-wrap: wrap;
@@ -589,6 +603,10 @@
       gap: 8px;
     }
 
+    .mobile-nav.visible-mobile {
+      display: flex;
+    }
+
     .mobile-nav-btn {
       flex: 1;
       min-height: 44px;
@@ -765,11 +783,6 @@
       gap: 8px;
     }
 
-    .btn-mg-auto {
-      background: #3d5f8a;
-      min-height: 44px;
-    }
-
     .btn-mg-lock {
       flex: 1;
       background: #2f7d4d;
@@ -780,6 +793,54 @@
       flex: 1;
       background: #6b3d35;
       min-height: 44px;
+    }
+
+    .saves-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .save-slot-row {
+      background: var(--bg-card);
+      border: 3px solid var(--border-dark);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+    }
+
+    .save-slot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 8px;
+    }
+
+    .save-slot-name {
+      color: var(--accent-gold);
+    }
+
+    .save-slot-meta {
+      font-size: 7px;
+      color: var(--text-muted);
+    }
+
+    .save-slot-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .save-slot-btns .pixel-btn {
+      flex: 1;
+      min-height: 36px;
+      font-size: 7px;
+      padding: 6px;
     }
 
     .creator-name {
@@ -906,13 +967,17 @@
 
     <div class="start-top-bar">
       <div class="version-tag" id="versionBadge">1.1</div>
-      <button type="button" class="pixel-btn btn-creator" id="btnCreator">СОЗДАТЕЛЬ</button>
+      <div class="start-top-right">
+        <button type="button" class="pixel-btn" id="btnMuteStart" title="Звук">🔊</button>
+        <button type="button" class="pixel-btn btn-creator" id="btnCreator">СОЗДАТЕЛЬ</button>
+      </div>
     </div>
 
     <div class="start-center">
       <div class="start-title">PIXEL STUDIO:<br />RAW MOMENTS</div>
       <div class="start-actions">
         <button type="button" class="pixel-btn btn-play-start" id="btnPlayStart">ИГРАТЬ</button>
+        <button type="button" class="pixel-btn btn-saves-start" id="btnSavesStart">СОХРАНЕНИЯ</button>
         <button type="button" class="pixel-btn btn-promos-start" id="btnPromosStart">ПРОМОКОДЫ</button>
       </div>
     </div>
@@ -929,25 +994,27 @@
         <div class="xp-wrap">
           <span id="hudLevel">УР. 1</span>
           <div class="xp-bar"><div class="xp-fill" id="xpFill"></div></div>
-          <span id="hudXpText">0/100</span>
+          <span id="hudXpText">0/140</span>
         </div>
       </div>
 
       <div class="hud-stats">
-        <div class="stat-pill stat-money">💰 <span id="hudMoney">2 000 ₸</span></div>
+        <div class="stat-pill stat-money">💰 <span id="hudMoney">1 200 ₸</span></div>
         <div class="stat-pill stat-stars">⭐ <span id="hudStars">0</span></div>
         <div class="stat-pill stat-combo">🔥 x<span id="hudCombo">1.0</span></div>
+        <div class="stat-pill stat-diff">📈 <span id="hudDiff">СЛОЖНОСТЬ: СРЕДНИЙ</span></div>
       </div>
 
       <div class="hud-actions">
         <button type="button" class="pixel-btn" id="btnMenu">МЕНЮ</button>
+        <button type="button" class="pixel-btn" id="btnSavesHud">СОХРАНЕНИЯ</button>
         <button type="button" class="pixel-btn" id="btnToggleEdit">🎚 РЕДАКТОР: ВКЛ</button>
         <button type="button" class="pixel-btn" id="btnMute">🔊</button>
         <button type="button" class="pixel-btn" id="btnReset">↺</button>
       </div>
     </header>
 
-    <!-- STUDIO UPGRADE PROGRESS BAR (0% - 100% OF 5 555 555 ₸) -->
+    <!-- STUDIO UPGRADE PROGRESS BAR (0% - 100% OUT OF 13 333 333 ₸) -->
     <section class="upgrade-strip pixel-box">
       <span>🛠 ПРОКАЧКА СТУДИИ:</span>
       <div class="upgrade-bar"><div class="upgrade-fill" id="upgradeFill"></div></div>
@@ -956,7 +1023,7 @@
 
     <!-- RANDOM EVENT BANNER -->
     <div class="event-banner" id="eventBanner">
-      <span id="eventText">🔥 ВИРУСНЫЙ ПОСТ! x2 к оплате!</span>
+      <span id="eventText">🔥 ВИРУСНЫЙ ПОСТ! x1.5 к заказам!</span>
       <span id="eventTimer">20с</span>
     </div>
 
@@ -986,13 +1053,13 @@
       <aside class="shop-panel pixel-box">
         <div class="section-head">
           <span>🛒 МАГАЗИН СТУДИИ</span>
-          <span id="idleRate">+0 ₸/с</span>
+          <span id="activeSlotLabel" style="color: var(--text-muted); font-size: 7px;">СЛОТ: ОСНОВНОЙ</span>
         </div>
 
         <div class="shop-tabs">
           <button type="button" class="tab-btn active" data-tab="gear">Техника</button>
           <button type="button" class="tab-btn" data-tab="decor">Декор</button>
-          <button type="button" class="tab-btn" data-tab="staff">Персонал</button>
+          <button type="button" class="tab-btn" data-tab="staff">Команда</button>
           <button type="button" class="tab-btn" data-tab="skills">Навыки</button>
         </div>
 
@@ -1012,12 +1079,12 @@
     <div class="confirm-modal pixel-box">
       <div class="mg-title">🎬 СОЗДАТЕЛЬ</div>
       <div class="creator-name">Карабай оразалы</div>
-      <div class="creator-role">Создатель<br />Генеральный директор</div>
+      <div class="creator-role">Создатель и генеральный директор</div>
       <button type="button" class="pixel-btn btn-mg-lock" id="btnCloseCreator">ЗАКРЫТЬ</button>
     </div>
   </div>
 
-  <!-- PHOTO & PEOPLE RETOUCH EDITOR MODAL -->
+  <!-- PHOTO & PEOPLE RETOUCH EDITOR MODAL (NO AUTO-EDITOR) -->
   <div class="modal-backdrop" id="mgModal">
     <div class="minigame-modal pixel-box">
       <div class="mg-title">🎞 ФОТО И РЕТУШЬ ЛЮДЕЙ</div>
@@ -1101,10 +1168,25 @@
       </div>
 
       <div class="mg-actions">
-        <button type="button" class="pixel-btn btn-mg-auto" id="btnMgAuto">⚡ АВТО</button>
         <button type="button" class="pixel-btn btn-mg-lock" id="btnMgDone">ГОТОВО</button>
         <button type="button" class="pixel-btn btn-mg-skip" id="btnMgSkip">БЕЗ ПРАВОК</button>
       </div>
+    </div>
+  </div>
+
+  <!-- NAMED SAVES MODAL -->
+  <div class="modal-backdrop" id="savesModal">
+    <div class="minigame-modal pixel-box">
+      <div class="mg-title">💾 СОХРАНЕНИЯ</div>
+      <div class="mg-subtitle">Введите имя сохранения, чтобы записать или загрузить прогресс.</div>
+      <input type="text" class="pixel-input" id="saveNameInput" maxlength="24" placeholder="Имя сохранения..." autocomplete="off" />
+      <div id="saveMsg" style="font-size:7px;min-height:10px;text-align:center;color:var(--accent-green);"></div>
+      <div class="mg-actions">
+        <button type="button" class="pixel-btn btn-mg-lock" id="btnSaveNamed">СОХРАНИТЬ</button>
+        <button type="button" class="pixel-btn btn-saves-start" id="btnLoadNamed">ЗАГРУЗИТЬ</button>
+      </div>
+      <div class="saves-list" id="savesList"></div>
+      <button type="button" class="pixel-btn btn-mg-skip" id="btnCloseSaves">ЗАКРЫТЬ</button>
     </div>
   </div>
 
@@ -1142,11 +1224,13 @@
       'use strict';
 
       /* ==========================================================
-         CONSTANTS & EXACT ECONOMY (TOTAL UPGRADES = 5 555 555 ₸)
+         CONSTANTS & BALANCED ~1h+ ECONOMY (TOTAL UPGRADES = 13 333 333 ₸)
          ========================================================== */
       const SAVE_KEY = 'pixel_studio_raw_moments_save_v1_1';
+      const NAMED_SAVES_KEY = 'pixel_studio_raw_moments_named_saves_v1_1';
+      const DEFAULT_SLOT_NAME = 'Основной';
       const MAX_ORDERS = 3;
-      const TOTAL_UPGRADES_COST = 5555555;
+      const TOTAL_UPGRADES_COST = 13333333;
 
       const PROMO_CODES = {
         'малика топ': 500000,
@@ -1156,39 +1240,39 @@
 
       const BACKGROUNDS = [
         { id: 'gray', name: 'Серый', price: 0, wall: '#5e5552', wall2: '#4f4744', floor: '#8a6b52', floor2: '#785a43' },
-        { id: 'neon', name: 'Неон', price: 3500, wall: '#281d3d', wall2: '#1f1530', floor: '#2b2238', floor2: '#21192b' },
-        { id: 'beach', name: 'Пляж', price: 8500, wall: '#66c2e0', wall2: '#48a4c7', floor: '#e8cb89', floor2: '#d9b973' },
-        { id: 'loft', name: 'Лофт', price: 18000, wall: '#784839', wall2: '#63382b', floor: '#594235', floor2: '#473328' }
+        { id: 'neon', name: 'Неон', price: 6500, wall: '#281d3d', wall2: '#1f1530', floor: '#2b2238', floor2: '#21192b' },
+        { id: 'beach', name: 'Пляж', price: 18500, wall: '#66c2e0', wall2: '#48a4c7', floor: '#e8cb89', floor2: '#d9b973' },
+        { id: 'loft', name: 'Лофт', price: 42000, wall: '#784839', wall2: '#63382b', floor: '#594235', floor2: '#473328' }
       ];
 
-      // Generous order patience timers (45s–65s base plus bonuses)
+      // Balanced base payouts & patience timers starting at "Средний" and scaling harder with progress
       const CLIENT_TYPES = [
-        { id: 'portrait', name: 'Портрет', icon: '🧑', basePay: 2200, basePatience: 62, xp: 24, shirt: '#58a6d6', target: { exp: 10, con: 12, warm: 5, skin: 15, eyes: 10, pose: 12 } },
-        { id: 'pet', name: 'Питомец', icon: '🐶', basePay: 3000, basePatience: 58, xp: 30, shirt: '#d48c55', target: { exp: 18, con: 5, warm: 15, skin: 5, eyes: 22, pose: 15 } },
-        { id: 'cosplay', name: 'Косплей', icon: '🎭', basePay: 4200, basePatience: 60, xp: 38, shirt: '#b57edc', target: { exp: -8, con: 26, warm: -18, skin: 20, eyes: 24, pose: 18 } },
-        { id: 'blogger', name: 'Блогер', icon: '📱', basePay: 5800, basePatience: 50, xp: 48, shirt: '#e0527d', target: { exp: 22, con: 18, warm: 20, skin: 26, eyes: 16, pose: 25 } },
-        { id: 'vip', name: 'VIP-звезда', icon: '👑', basePay: 9800, basePatience: 45, xp: 75, shirt: '#f5b942', target: { exp: 6, con: 30, warm: 8, skin: 28, eyes: 20, pose: 22 } }
+        { id: 'portrait', name: 'Портрет', icon: '🧑', basePay: 780, basePatience: 48, xp: 22, shirt: '#58a6d6', target: { exp: 12, con: 14, warm: 8, skin: 16, eyes: 12, pose: 14 } },
+        { id: 'pet', name: 'Питомец', icon: '🐶', basePay: 1050, basePatience: 45, xp: 28, shirt: '#d48c55', target: { exp: 18, con: 10, warm: 16, skin: 10, eyes: 22, pose: 16 } },
+        { id: 'cosplay', name: 'Косплей', icon: '🎭', basePay: 1450, basePatience: 44, xp: 35, shirt: '#b57edc', target: { exp: -12, con: 26, warm: -18, skin: 20, eyes: 24, pose: 18 } },
+        { id: 'blogger', name: 'Блогер', icon: '📱', basePay: 1950, basePatience: 40, xp: 45, shirt: '#e0527d', target: { exp: 22, con: 20, warm: 20, skin: 26, eyes: 18, pose: 25 } },
+        { id: 'vip', name: 'VIP-звезда', icon: '👑', basePay: 3100, basePatience: 36, xp: 68, shirt: '#f5b942', target: { exp: 10, con: 30, warm: 12, skin: 28, eyes: 22, pose: 24 } }
       ];
 
       const RANDOM_EVENTS = [
-        { id: 'viral', text: '🔥 ВИРУСНЫЙ ПОСТ! x2 к доходу!', mult: 2, duration: 24 },
-        { id: 'rush', text: '⚡ НАПЛЫВ КЛИЕНТОВ! Заказы быстрее!', mult: 1.5, duration: 22 },
-        { id: 'vip_fever', text: '👑 VIP-ЛИХОРАДКА! x2.5 к доходу!', mult: 2.5, duration: 20 }
+        { id: 'viral', text: '🔥 ВИРУСНЫЙ ПОСТ! x1.45 к заказам!', mult: 1.45, duration: 22 },
+        { id: 'rush', text: '⚡ НАПЛЫВ КЛИЕНТОВ! Заказы быстрее!', mult: 1.25, duration: 20 },
+        { id: 'vip_fever', text: '👑 VIP-ЛИХОРАДКА! x1.75 к заказам!', mult: 1.75, duration: 18 }
       ];
 
-      // Raw integer level costs summing to exactly 5 555 555 ₸
+      // Raw integer level costs scaled so the sum across all levels equals EXACTLY 13 333 333 ₸
       const RAW_UPGRADE_SPECS = [
-        { id: 'camera', tab: 'gear', name: 'Камера RAW', desc: '+28% к оплате заказов', rawCosts: [6000, 12000, 24000, 48000, 96000] },
-        { id: 'lens', tab: 'gear', name: 'Объектив 50mm', desc: '+15% к точности и звёздам', rawCosts: [10000, 25000, 55000, 120000] },
-        { id: 'flash', tab: 'gear', name: 'Студийный свет', desc: '+7с терпения клиентов', rawCosts: [8000, 18000, 40000, 88000] },
-        { id: 'roomScale', tab: 'decor', name: 'Расширение комнаты', desc: 'Больше зал, софтбокс и диван', rawCosts: [14000, 42000, 110000, 240000] },
-        { id: 'plant', tab: 'decor', name: 'Фикус в горшке', desc: '+14% к чаевым', rawCosts: [5000, 15000, 35000] },
-        { id: 'neonSign', tab: 'decor', name: 'Неоновая вывеска', desc: '+25% к чаевым', rawCosts: [18000, 45000, 105000] },
-        { id: 'rgbTubes', tab: 'decor', name: 'RGB-трубки', desc: '+35% к оплате заказов', rawCosts: [35000, 90000, 210000] },
-        { id: 'assistant', tab: 'staff', name: 'Ассистент', desc: '+2 200 ₸/с автодоход', rawCosts: [15000, 35000, 80000, 180000, 390000] },
-        { id: 'retoucher', tab: 'staff', name: 'Ретушёр', desc: '+6 500 ₸/с автодоход', rawCosts: [60000, 160000, 380000, 860000] },
-        { id: 'marketing', tab: 'skills', name: 'Таргет и Reels', desc: 'Быстрее заказы и +5с терпения', rawCosts: [30000, 75000, 180000, 420000] },
-        { id: 'charisma', tab: 'skills', name: 'Харизма', desc: '+22% XP и выше комбо', rawCosts: [40000, 95000, 220000, 791555] }
+        { id: 'camera', tab: 'gear', name: 'Камера RAW', desc: '+16% к оплате заказов', rawCosts: [8000, 18000, 38000, 80000, 165000] },
+        { id: 'lens', tab: 'gear', name: 'Объектив 50mm', desc: '+10% к точности и звёздам', rawCosts: [14000, 34000, 75000, 160000] },
+        { id: 'flash', tab: 'gear', name: 'Студийный свет', desc: '+4с терпения клиентов', rawCosts: [12000, 28000, 62000, 135000] },
+        { id: 'roomScale', tab: 'decor', name: 'Расширение комнаты', desc: 'Больше зал, софтбокс и диван', rawCosts: [20000, 55000, 145000, 340000] },
+        { id: 'plant', tab: 'decor', name: 'Фикус в горшке', desc: '+9% к оплате заказов', rawCosts: [7000, 20000, 48000] },
+        { id: 'neonSign', tab: 'decor', name: 'Неоновая вывеска', desc: '+14% к оплате заказов', rawCosts: [26000, 68000, 160000] },
+        { id: 'rgbTubes', tab: 'decor', name: 'RGB-трубки', desc: '+20% к оплате заказов', rawCosts: [50000, 130000, 310000] },
+        { id: 'assistant', tab: 'staff', name: 'Ассистент', desc: '+8% к оплате заказов', rawCosts: [22000, 52000, 120000, 270000, 620000] },
+        { id: 'retoucher', tab: 'staff', name: 'Ретушёр', desc: '+12% к оплате заказов', rawCosts: [85000, 220000, 520000, 1200000] },
+        { id: 'marketing', tab: 'skills', name: 'Таргет и Reels', desc: 'Быстрее заказы и +3с терпения', rawCosts: [42000, 105000, 250000, 590000] },
+        { id: 'charisma', tab: 'skills', name: 'Харизма', desc: '+14% XP и выше комбо', rawCosts: [55000, 135000, 320000, 1180000] }
       ];
 
       function buildScaledShopItems() {
@@ -1199,12 +1283,10 @@
           }
         }
         const rawSum = flat.reduce((acc, entry) => acc + entry.raw, 0);
-        const exactCosts = flat.map(entry => Math.floor((entry.raw * TOTAL_UPGRADES_COST) / rawSum));
-        const currentSum = exactCosts.reduce((acc, v) => acc + v, 0);
-        let remainder = TOTAL_UPGRADES_COST - currentSum;
-        for (let i = 0; i < exactCosts.length && remainder > 0; i++) {
-          exactCosts[i] += 1;
-          remainder -= 1;
+        const scaledCosts = flat.map(entry => Math.floor((entry.raw * TOTAL_UPGRADES_COST) / rawSum));
+        const runningSum = scaledCosts.reduce((acc, v, idx) => (idx < scaledCosts.length - 1 ? acc + v : acc), 0);
+        if (scaledCosts.length > 0) {
+          scaledCosts[scaledCosts.length - 1] = TOTAL_UPGRADES_COST - runningSum;
         }
 
         const costBuckets = new Map();
@@ -1212,7 +1294,7 @@
           if (!costBuckets.has(entry.spec.id)) {
             costBuckets.set(entry.spec.id, []);
           }
-          costBuckets.get(entry.spec.id).push(exactCosts[idx]);
+          costBuckets.get(entry.spec.id).push(scaledCosts[idx]);
         });
 
         return RAW_UPGRADE_SPECS.map(spec => {
@@ -1231,7 +1313,8 @@
       const SHOP_ITEMS = buildScaledShopItems();
 
       const DEFAULT_STATE = {
-        money: 2000,
+        slotName: DEFAULT_SLOT_NAME,
+        money: 1200,
         stars: 0,
         xp: 0,
         level: 1,
@@ -1251,7 +1334,7 @@
       };
 
       /* ==========================================================
-         SAFE MATH & STORAGE PERSISTENCE
+         SAFE MATH & STORAGE PERSISTENCE (NAMED SAVES + NO IDLE GAIN)
          ========================================================== */
       function safeNum(v, fallback = 0) {
         return typeof v === 'number' && Number.isFinite(v) ? v : fallback;
@@ -1269,6 +1352,51 @@
           usedPromos: [...DEFAULT_STATE.usedPromos],
           upgrades: { ...DEFAULT_STATE.upgrades }
         };
+      }
+
+      function sanitizeGameState(parsed, fallbackSlotName = DEFAULT_SLOT_NAME) {
+        const base = cloneDefaultState();
+        if (!parsed || typeof parsed !== 'object') {
+          base.slotName = fallbackSlotName;
+          return base;
+        }
+
+        const validPromoKeys = Object.keys(PROMO_CODES);
+        const promos = Array.isArray(parsed.usedPromos)
+          ? Array.from(new Set(parsed.usedPromos.filter(k => typeof k === 'string' && validPromoKeys.includes(k))))
+          : [];
+
+        const rawSlot = typeof parsed.slotName === 'string' ? parsed.slotName.trim().slice(0, 24) : '';
+        const slotName = rawSlot || fallbackSlotName;
+
+        const merged = {
+          ...base,
+          slotName,
+          money: Math.max(0, Math.floor(safeNum(parsed.money, base.money))),
+          stars: Math.max(0, Math.floor(safeNum(parsed.stars, base.stars))),
+          xp: Math.max(0, safeNum(parsed.xp, base.xp)),
+          level: Math.max(1, Math.floor(safeNum(parsed.level, base.level))),
+          totalShots: Math.max(0, Math.floor(safeNum(parsed.totalShots, 0))),
+          combo: Math.max(0, Math.floor(safeNum(parsed.combo, 0))),
+          editEnabled: typeof parsed.editEnabled === 'boolean' ? parsed.editEnabled : true,
+          muted: typeof parsed.muted === 'boolean' ? parsed.muted : false,
+          activeBg: BACKGROUNDS.some(b => b.id === parsed.activeBg) ? parsed.activeBg : 'gray',
+          unlockedBgs: Array.isArray(parsed.unlockedBgs)
+            ? Array.from(new Set(['gray', ...parsed.unlockedBgs.filter(id => BACKGROUNDS.some(b => b.id === id))]))
+            : ['gray'],
+          usedPromos: promos,
+          upgrades: { ...base.upgrades }
+        };
+
+        if (parsed.upgrades && typeof parsed.upgrades === 'object') {
+          for (const item of SHOP_ITEMS) {
+            merged.upgrades[item.id] = Math.min(
+              item.max,
+              Math.max(0, Math.floor(safeNum(parsed.upgrades[item.id], 0)))
+            );
+          }
+        }
+        return merged;
       }
 
       function getSpentOnUpgrades(s) {
@@ -1290,88 +1418,118 @@
         return Math.max(0, Math.min(99, pct));
       }
 
-      function loadState() {
-        const base = cloneDefaultState();
+      function readNamedSavesMap() {
         try {
-          const raw = localStorage.getItem(SAVE_KEY);
-          if (!raw) return base;
+          const raw = localStorage.getItem(NAMED_SAVES_KEY);
+          if (!raw) return {};
           const parsed = JSON.parse(raw);
-          if (!parsed || typeof parsed !== 'object') return base;
-
-          const validPromoKeys = Object.keys(PROMO_CODES);
-          const promos = Array.isArray(parsed.usedPromos)
-            ? Array.from(new Set(parsed.usedPromos.filter(k => typeof k === 'string' && validPromoKeys.includes(k))))
-            : [];
-
-          const merged = {
-            ...base,
-            money: Math.max(0, safeNum(parsed.money, base.money)),
-            stars: Math.max(0, Math.floor(safeNum(parsed.stars, base.stars))),
-            xp: Math.max(0, safeNum(parsed.xp, base.xp)),
-            level: Math.max(1, Math.floor(safeNum(parsed.level, base.level))),
-            totalShots: Math.max(0, Math.floor(safeNum(parsed.totalShots, 0))),
-            combo: Math.max(0, Math.floor(safeNum(parsed.combo, 0))),
-            editEnabled: typeof parsed.editEnabled === 'boolean' ? parsed.editEnabled : true,
-            muted: typeof parsed.muted === 'boolean' ? parsed.muted : false,
-            activeBg: BACKGROUNDS.some(b => b.id === parsed.activeBg) ? parsed.activeBg : 'gray',
-            unlockedBgs: Array.isArray(parsed.unlockedBgs)
-              ? Array.from(new Set(['gray', ...parsed.unlockedBgs.filter(id => BACKGROUNDS.some(b => b.id === id))]))
-              : ['gray'],
-            usedPromos: promos,
-            upgrades: { ...base.upgrades }
-          };
-
-          if (parsed.upgrades && typeof parsed.upgrades === 'object') {
-            for (const item of SHOP_ITEMS) {
-              merged.upgrades[item.id] = Math.min(
-                item.max,
-                Math.max(0, Math.floor(safeNum(parsed.upgrades[item.id], 0)))
-              );
+          if (!parsed || typeof parsed !== 'object') return {};
+          const cleanMap = {};
+          for (const [k, v] of Object.entries(parsed)) {
+            const name = String(k || '').trim().slice(0, 24);
+            if (name && v && typeof v === 'object') {
+              cleanMap[name] = sanitizeGameState(v, name);
             }
           }
-          return merged;
+          return cleanMap;
         } catch (err) {
-          console.warn('Ошибка чтения сохранения:', err);
-          return base;
+          console.warn('Ошибка чтения именованных сохранений:', err);
+          return {};
         }
       }
 
-      function saveState() {
+      function writeNamedSavesMap(map) {
         try {
+          localStorage.setItem(NAMED_SAVES_KEY, JSON.stringify(map));
+        } catch (err) {
+          console.warn('Ошибка записи именованных сохранений:', err);
+        }
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(SAVE_KEY);
+          if (!raw) return cloneDefaultState();
+          const parsed = JSON.parse(raw);
+          return sanitizeGameState(parsed, DEFAULT_SLOT_NAME);
+        } catch (err) {
+          console.warn('Ошибка чтения сохранения:', err);
+          return cloneDefaultState();
+        }
+      }
+
+      function saveState(slotNameOverride) {
+        try {
+          if (typeof slotNameOverride === 'string' && slotNameOverride.trim()) {
+            state.slotName = slotNameOverride.trim().slice(0, 24);
+          }
+          const activeSlot = state.slotName || DEFAULT_SLOT_NAME;
+          state.slotName = activeSlot;
           localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+
+          const map = readNamedSavesMap();
+          map[activeSlot] = sanitizeGameState(state, activeSlot);
+          writeNamedSavesMap(map);
         } catch (err) {
           console.warn('Ошибка записи сохранения:', err);
         }
       }
 
       /* ==========================================================
-         RUNTIME STATE
+         RUNTIME STATE (STRICTLY ZERO PASSIVE/AUTOMATIC MONEY GAIN)
          ========================================================== */
       let state = loadState();
       let currentTab = 'gear';
       let orders = [];
       let nextOrderId = 1;
-      let orderSpawnTimer = 1.0;
+      let orderSpawnTimer = 1.2;
       let inStartScreen = true;
 
       let animTime = 0;
       let dayTime = 0.25;
       let lastFrameTime = performance.now();
       let flashAlpha = 0;
-      let idleAccum = 0;
       let activeEvent = null;
-      let eventCooldown = 26;
+      let eventCooldown = 30;
       let particles = [];
       let flashSparks = [];
       let photogHitbox = { x: 0, y: 0, w: 0, h: 0 };
       let clientHitboxes = [];
       let suppressNextClickAfterTap = false;
+      let rafId = null;
+      let appInitialized = false;
 
       const mg = {
         active: false,
         order: null,
         target: { exp: 0, con: 0, warm: 0, skin: 0, eyes: 0, pose: 0 }
       };
+
+      /* ==========================================================
+         DYNAMIC PROGRESS DIFFICULTY (STARTS AT "СРЕДНИЙ", SCALES UP)
+         ========================================================== */
+      function getDifficultyPressure() {
+        const pct = getUpgradeProgressPercent(state) / 100;
+        const lvlFactor = Math.min(0.45, Math.max(0, (safeNum(state.level, 1) - 1) * 0.025));
+        const pressure = Math.min(1, pct * 0.8 + lvlFactor);
+        let label = 'СРЕДНИЙ';
+        if (pressure >= 0.72) label = 'ХАРДКОР';
+        else if (pressure >= 0.42) label = 'СЛОЖНЫЙ';
+        else if (pressure >= 0.14) label = 'ПОВЫШЕННЫЙ';
+
+        return {
+          pressure,
+          label,
+          // Tighter timers as progress increases (starts ~1.0x at Средний, down to ~0.68x at high progress)
+          patienceFactor: Math.max(0.68, 1.0 - pressure * 0.32),
+          // Higher precision expectation as progress increases
+          precisionPenalty: 1.45 + pressure * 0.65,
+          // Stronger combo drop on missed orders / low accuracy
+          comboLossMultiplier: 1 + pressure * 0.85,
+          // Pacing kept >= 1h of active play toward 13 333 333 ₸
+          payoutScale: 0.44 + pressure * 0.12
+        };
+      }
 
       /* ==========================================================
          SAFE WEB AUDIO API SFX
@@ -1449,13 +1607,13 @@
          ========================================================== */
       const startScreen = document.getElementById('startScreen');
       const startBgCanvas = document.getElementById('startBgCanvas');
-      const startBgCtx = startBgCanvas.getContext('2d');
+      const startBgCtx = startBgCanvas ? startBgCanvas.getContext('2d') : null;
       const gameApp = document.getElementById('gameApp');
 
       const canvas = document.getElementById('studioCanvas');
-      const ctx = canvas.getContext('2d');
+      const ctx = canvas ? canvas.getContext('2d') : null;
       const mgCanvas = document.getElementById('mgCanvas');
-      const mgCtx = mgCanvas.getContext('2d');
+      const mgCtx = mgCanvas ? mgCanvas.getContext('2d') : null;
 
       const hudLevel = document.getElementById('hudLevel');
       const xpFill = document.getElementById('xpFill');
@@ -1463,9 +1621,10 @@
       const hudMoney = document.getElementById('hudMoney');
       const hudStars = document.getElementById('hudStars');
       const hudCombo = document.getElementById('hudCombo');
+      const hudDiff = document.getElementById('hudDiff');
       const upgradeFill = document.getElementById('upgradeFill');
       const upgradePctText = document.getElementById('upgradePctText');
-      const idleRateEl = document.getElementById('idleRate');
+      const activeSlotLabel = document.getElementById('activeSlotLabel');
       const orderCountEl = document.getElementById('orderCount');
       const ordersListEl = document.getElementById('ordersList');
       const shopListEl = document.getElementById('shopList');
@@ -1477,10 +1636,16 @@
 
       const btnToggleEdit = document.getElementById('btnToggleEdit');
       const btnMute = document.getElementById('btnMute');
+      const btnMuteStart = document.getElementById('btnMuteStart');
       const creatorModal = document.getElementById('creatorModal');
       const mgModal = document.getElementById('mgModal');
       const mgClientLabel = document.getElementById('mgClientLabel');
       const mgAccuracyEl = document.getElementById('mgAccuracy');
+
+      const savesModal = document.getElementById('savesModal');
+      const saveNameInput = document.getElementById('saveNameInput');
+      const saveMsg = document.getElementById('saveMsg');
+      const savesList = document.getElementById('savesList');
 
       const rngExp = document.getElementById('rngExp');
       const rngCon = document.getElementById('rngCon');
@@ -1506,6 +1671,7 @@
 
       let toastTimer = null;
       function showToast(text) {
+        if (!toastEl) return;
         toastEl.textContent = text;
         toastEl.classList.add('show');
         clearTimeout(toastTimer);
@@ -1517,63 +1683,134 @@
          ========================================================== */
       function setStartScreenVisible(visible) {
         inStartScreen = Boolean(visible);
-        startScreen.classList.toggle('hidden', !inStartScreen);
-        gameApp.classList.toggle('hidden', inStartScreen);
-        mobileNav.classList.toggle('visible-mobile', !inStartScreen);
+        if (startScreen) startScreen.classList.toggle('hidden', !inStartScreen);
+        if (gameApp) gameApp.classList.toggle('hidden', inStartScreen);
+        if (mobileNav) mobileNav.classList.toggle('visible-mobile', !inStartScreen);
         if (!inStartScreen) {
           renderAll();
         }
       }
 
-      document.getElementById('btnPlayStart').addEventListener('click', () => {
-        ensureAudio();
+      function renderSavesList() {
+        if (!savesList) return;
+        const map = readNamedSavesMap();
+        const names = Object.keys(map);
+        savesList.innerHTML = '';
+
+        if (names.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'mg-subtitle';
+          empty.textContent = 'Пока нет сохранённых слотов по имени.';
+          savesList.appendChild(empty);
+          return;
+        }
+
+        for (const name of names) {
+          const slotData = map[name];
+          const row = document.createElement('div');
+          row.className = 'save-slot-row';
+
+          const head = document.createElement('div');
+          head.className = 'save-slot-head';
+          const isCurrent = state.slotName === name;
+          head.innerHTML = `
+            <span class="save-slot-name">📁 ${name}${isCurrent ? ' ★' : ''}</span>
+            <span class="save-slot-meta">УР.${slotData.level} • ${formatMoney(slotData.money)}</span>
+          `;
+
+          const btns = document.createElement('div');
+          btns.className = 'save-slot-btns';
+
+          const loadBtn = document.createElement('button');
+          loadBtn.type = 'button';
+          loadBtn.className = 'pixel-btn btn-mg-lock';
+          loadBtn.textContent = 'ЗАГРУЗИТЬ';
+          loadBtn.addEventListener('click', () => {
+            ensureAudio();
+            state = sanitizeGameState(slotData, name);
+            state.slotName = name;
+            try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch {}
+            orders = [];
+            ensureInitialOrders();
+            if (saveMsg) {
+              saveMsg.textContent = `Загружено: ${name}`;
+              saveMsg.style.color = '#58c27d';
+            }
+            playSfx('upgrade');
+            showToast(`📁 Загружен слот «${name}»`);
+            renderAll();
+            renderSavesList();
+          });
+
+          const overwriteBtn = document.createElement('button');
+          overwriteBtn.type = 'button';
+          overwriteBtn.className = 'pixel-btn btn-saves-start';
+          overwriteBtn.textContent = 'ЗАПИСАТЬ';
+          overwriteBtn.addEventListener('click', () => {
+            ensureAudio();
+            saveState(name);
+            if (saveMsg) {
+              saveMsg.textContent = `Сохранено в «${name}»`;
+              saveMsg.style.color = '#58c27d';
+            }
+            playSfx('upgrade');
+            showToast(`💾 Сохранено как «${name}»`);
+            renderAll();
+            renderSavesList();
+          });
+
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'pixel-btn btn-mg-skip';
+          delBtn.textContent = '✕';
+          delBtn.title = 'Удалить сохранение';
+          delBtn.addEventListener('click', () => {
+            ensureAudio();
+            const updatedMap = readNamedSavesMap();
+            delete updatedMap[name];
+            writeNamedSavesMap(updatedMap);
+            if (saveMsg) {
+              saveMsg.textContent = `Удалено: ${name}`;
+              saveMsg.style.color = '#f5b942';
+            }
+            playSfx('click');
+            renderSavesList();
+          });
+
+          btns.append(loadBtn, overwriteBtn, delBtn);
+          row.append(head, btns);
+          savesList.appendChild(row);
+        }
+      }
+
+      function openSavesModal() {
+        if (!savesModal) return;
+        if (saveNameInput) saveNameInput.value = state.slotName || DEFAULT_SLOT_NAME;
+        if (saveMsg) saveMsg.textContent = '';
+        renderSavesList();
+        savesModal.classList.add('open');
+        setTimeout(() => {
+          try { if (saveNameInput) saveNameInput.focus(); } catch {}
+        }, 40);
         playSfx('click');
-        setStartScreenVisible(false);
-      });
+      }
 
-      document.getElementById('btnMenu').addEventListener('click', () => {
-        ensureAudio();
-        playSfx('click');
-        setStartScreenVisible(true);
-      });
-
-      document.getElementById('btnCreator').addEventListener('click', () => {
-        ensureAudio();
-        playSfx('click');
-        creatorModal.classList.add('open');
-      });
-
-      document.getElementById('btnCloseCreator').addEventListener('click', () => {
-        creatorModal.classList.remove('open');
-      });
-
-      document.getElementById('btnPromosStart').addEventListener('click', () => {
-        ensureAudio();
-        openPromoModal();
-      });
+      function closeSavesModal() {
+        if (savesModal) savesModal.classList.remove('open');
+      }
 
       function setMobileView(view) {
         const isShop = view === 'shop';
-        mainGrid.classList.toggle('mobile-view-shop', isShop);
-        mainGrid.classList.toggle('mobile-view-studio', !isShop);
-        navStudio.classList.toggle('active', !isShop);
-        navShop.classList.toggle('active', isShop);
+        if (mainGrid) {
+          mainGrid.classList.toggle('mobile-view-shop', isShop);
+          mainGrid.classList.toggle('mobile-view-studio', !isShop);
+        }
+        if (navStudio) navStudio.classList.toggle('active', !isShop);
+        if (navShop) navShop.classList.toggle('active', isShop);
       }
 
-      navStudio.addEventListener('click', () => {
-        ensureAudio();
-        playSfx('click');
-        setMobileView('studio');
-      });
-
-      navShop.addEventListener('click', () => {
-        ensureAudio();
-        playSfx('click');
-        setMobileView('shop');
-      });
-
       /* ==========================================================
-         ECONOMY & PROGRESSION HELPERS
+         ECONOMY & PROGRESSION HELPERS (NO PASSIVE INCOME)
          ========================================================== */
       function getUpgradeCost(item) {
         const lvl = safeNum(state.upgrades[item.id], 0);
@@ -1582,26 +1819,20 @@
       }
 
       function getIdleRate() {
-        const baseIdle =
-          safeNum(state.upgrades.assistant, 0) * 2200 +
-          safeNum(state.upgrades.retoucher, 0) * 6500;
-        const levelMult = 1 + (safeNum(state.level, 1) - 1) * 0.14;
-        const roomMult = 1 + safeNum(state.upgrades.roomScale, 0) * 0.12;
-        const eventMult = activeEvent ? activeEvent.mult : 1;
-        return Math.floor(baseIdle * levelMult * roomMult * eventMult);
+        return 0;
       }
 
       function getXpNeeded(lvl) {
-        return Math.max(100, Math.floor(100 * Math.pow(1.26, Math.max(0, lvl - 1))));
+        return Math.max(140, Math.floor(140 * Math.pow(1.32, Math.max(0, lvl - 1))));
       }
 
       function getComboMultiplier() {
-        const charismaBonus = safeNum(state.upgrades.charisma, 0) * 0.06;
-        return Number((1 + Math.min(2.5, safeNum(state.combo, 0) * (0.22 + charismaBonus))).toFixed(2));
+        const charismaBonus = safeNum(state.upgrades.charisma, 0) * 0.04;
+        return Number((1 + Math.min(2.2, safeNum(state.combo, 0) * (0.18 + charismaBonus))).toFixed(2));
       }
 
       function addXp(amount) {
-        const charismaMult = 1 + safeNum(state.upgrades.charisma, 0) * 0.22;
+        const charismaMult = 1 + safeNum(state.upgrades.charisma, 0) * 0.14;
         state.xp = safeNum(state.xp, 0) + safeNum(amount, 0) * charismaMult;
         let needed = getXpNeeded(state.level);
         let leveled = false;
@@ -1609,7 +1840,7 @@
           state.xp -= needed;
           state.level += 1;
           leveled = true;
-          const lvlBonus = state.level * 1500;
+          const lvlBonus = state.level * 450;
           state.money += lvlBonus;
           spawnFloatingText(240, 110, `УР. ${state.level}! +${formatMoney(lvlBonus)}`, '#58a6d6');
           needed = getXpNeeded(state.level);
@@ -1653,30 +1884,33 @@
       }
 
       /* ==========================================================
-         ORDERS SYSTEM (GENEROUS TIMERS & STEADY PAYOUTS)
+         ORDERS SYSTEM (DYNAMIC PROGRESS DIFFICULTY)
          ========================================================== */
       function createOrder() {
         const type = CLIENT_TYPES[Math.floor(Math.random() * CLIENT_TYPES.length)];
+        const diff = getDifficultyPressure();
         const marketingLvl = safeNum(state.upgrades.marketing, 0);
         const flashLvl = safeNum(state.upgrades.flash, 0);
         const roomLvl = safeNum(state.upgrades.roomScale, 0);
-        const levelScale = 1 + (safeNum(state.level, 1) - 1) * 0.15;
-        const marketingPayScale = 1 + marketingLvl * 0.14;
-        const patience = type.basePatience + flashLvl * 7 + roomLvl * 4 + marketingLvl * 5;
+        const levelScale = 1 + (safeNum(state.level, 1) - 1) * 0.08;
+        const marketingPayScale = 1 + marketingLvl * 0.08;
+        const rawPatience = type.basePatience + flashLvl * 4 + roomLvl * 2 + marketingLvl * 3;
+        const patience = Math.max(20, rawPatience * diff.patienceFactor);
+        const spread = 12 + Math.round(diff.pressure * 8);
 
         return {
           id: nextOrderId++,
           type,
-          reward: Math.floor(type.basePay * levelScale * marketingPayScale),
+          reward: Math.max(300, Math.floor(type.basePay * levelScale * marketingPayScale)),
           patience,
           maxPatience: patience,
           target: {
-            exp: type.target.exp + Math.floor((Math.random() - 0.5) * 14),
-            con: type.target.con + Math.floor((Math.random() - 0.5) * 14),
-            warm: type.target.warm + Math.floor((Math.random() - 0.5) * 16),
-            skin: type.target.skin + Math.floor((Math.random() - 0.5) * 14),
-            eyes: type.target.eyes + Math.floor((Math.random() - 0.5) * 14),
-            pose: type.target.pose + Math.floor((Math.random() - 0.5) * 14)
+            exp: Math.max(-45, Math.min(45, type.target.exp + Math.floor((Math.random() - 0.5) * spread))),
+            con: Math.max(-45, Math.min(45, type.target.con + Math.floor((Math.random() - 0.5) * spread))),
+            warm: Math.max(-45, Math.min(45, type.target.warm + Math.floor((Math.random() - 0.5) * spread))),
+            skin: Math.max(-45, Math.min(45, type.target.skin + Math.floor((Math.random() - 0.5) * spread))),
+            eyes: Math.max(-45, Math.min(45, type.target.eyes + Math.floor((Math.random() - 0.5) * spread))),
+            pose: Math.max(-45, Math.min(45, type.target.pose + Math.floor((Math.random() - 0.5) * spread)))
           }
         };
       }
@@ -1693,28 +1927,38 @@
           orders.splice(idx, 1);
         }
 
-        const camMult = 1 + safeNum(state.upgrades.camera, 0) * 0.28;
-        const rgbMult = 1 + safeNum(state.upgrades.rgbTubes, 0) * 0.35;
-        const roomMult = 1 + safeNum(state.upgrades.roomScale, 0) * 0.16;
+        const diff = getDifficultyPressure();
+        const camMult = 1 + safeNum(state.upgrades.camera, 0) * 0.16;
+        const rgbMult = 1 + safeNum(state.upgrades.rgbTubes, 0) * 0.2;
+        const roomMult = 1 + safeNum(state.upgrades.roomScale, 0) * 0.1;
+        const teamMult =
+          1 +
+          safeNum(state.upgrades.assistant, 0) * 0.08 +
+          safeNum(state.upgrades.retoucher, 0) * 0.12;
         const tipMult =
           1 +
-          safeNum(state.upgrades.plant, 0) * 0.14 +
-          safeNum(state.upgrades.neonSign, 0) * 0.25;
-        const starMult = 0.8 + starsEarned * 0.22;
+          safeNum(state.upgrades.plant, 0) * 0.09 +
+          safeNum(state.upgrades.neonSign, 0) * 0.14;
+        const starMult = 0.72 + starsEarned * 0.22;
         const eventMult = activeEvent ? activeEvent.mult : 1;
         const comboMult = getComboMultiplier();
 
         const payout = Math.max(
           150,
-          Math.floor(order.reward * camMult * rgbMult * roomMult * tipMult * starMult * bonusMult * eventMult * comboMult)
+          Math.floor(order.reward * diff.payoutScale * camMult * rgbMult * roomMult * teamMult * tipMult * starMult * bonusMult * eventMult * comboMult)
         );
 
         state.money += payout;
         state.stars += starsEarned;
         state.totalShots += 1;
-        state.combo = Math.min(12, state.combo + 1);
 
-        addXp(order.type.xp * (0.75 + starsEarned * 0.12));
+        if (starsEarned >= 3) {
+          state.combo = Math.min(10, state.combo + 1);
+        } else {
+          state.combo = 0;
+        }
+
+        addXp(order.type.xp * (0.7 + starsEarned * 0.12));
 
         flashAlpha = 0.55;
         spawnFlashSparks(250, 175, 16);
@@ -1732,13 +1976,13 @@
         if (state.editEnabled) {
           openMiniGame(order);
         } else {
-          const lensStarsBonus = safeNum(state.upgrades.lens, 0) >= 2 ? 4 : 3;
-          completeOrder(order, lensStarsBonus, 0.92);
+          const lensStarsBonus = safeNum(state.upgrades.lens, 0) >= 3 ? 3 : 2;
+          completeOrder(order, lensStarsBonus, 0.85);
         }
       }
 
       /* ==========================================================
-         PHOTO & PEOPLE RETOUCH EDITOR (- / + HOLD & AUTO)
+         PHOTO & PEOPLE RETOUCH EDITOR (- / + HOLD ONLY, NO AUTO)
          ========================================================== */
       const EDITOR_CONTROLS = {
         exp: { input: rngExp, label: valExp },
@@ -1752,34 +1996,38 @@
       function syncEditorLabels() {
         for (const key of Object.keys(EDITOR_CONTROLS)) {
           const ctrl = EDITOR_CONTROLS[key];
-          ctrl.label.textContent = String(Number(ctrl.input.value));
+          if (ctrl && ctrl.input && ctrl.label) {
+            ctrl.label.textContent = String(Number(ctrl.input.value));
+          }
         }
       }
 
       function computeAccuracy() {
-        const lensBonus = safeNum(state.upgrades.lens, 0) * 4;
+        const diff = getDifficultyPressure();
+        const lensBonus = safeNum(state.upgrades.lens, 0) * 3;
         const diffs = [
-          Math.abs(Number(rngExp.value) - mg.target.exp),
-          Math.abs(Number(rngCon.value) - mg.target.con),
-          Math.abs(Number(rngWarm.value) - mg.target.warm),
-          Math.abs(Number(rngSkin.value) - mg.target.skin),
-          Math.abs(Number(rngEyes.value) - mg.target.eyes),
-          Math.abs(Number(rngPose.value) - mg.target.pose)
+          Math.abs(Number(rngExp ? rngExp.value : 0) - mg.target.exp),
+          Math.abs(Number(rngCon ? rngCon.value : 0) - mg.target.con),
+          Math.abs(Number(rngWarm ? rngWarm.value : 0) - mg.target.warm),
+          Math.abs(Number(rngSkin ? rngSkin.value : 0) - mg.target.skin),
+          Math.abs(Number(rngEyes ? rngEyes.value : 0) - mg.target.eyes),
+          Math.abs(Number(rngPose ? rngPose.value : 0) - mg.target.pose)
         ];
         const avgDiff = diffs.reduce((a, b) => a + b, 0) / diffs.length;
-        const rawAcc = Math.max(0, Math.min(100, 100 - avgDiff * 1.45 + lensBonus));
+        const rawAcc = Math.max(0, Math.min(100, 100 - avgDiff * diff.precisionPenalty + lensBonus));
         return Math.round(rawAcc);
       }
 
       function drawMiniGamePreview() {
+        if (!mgCtx || !mgCanvas) return;
         const w = mgCanvas.width;
         const h = mgCanvas.height;
-        const exp = Number(rngExp.value);
-        const con = Number(rngCon.value);
-        const warm = Number(rngWarm.value);
-        const skin = Number(rngSkin.value);
-        const eyes = Number(rngEyes.value);
-        const pose = Number(rngPose.value);
+        const exp = Number(rngExp ? rngExp.value : 0);
+        const con = Number(rngCon ? rngCon.value : 0);
+        const warm = Number(rngWarm ? rngWarm.value : 0);
+        const skin = Number(rngSkin ? rngSkin.value : 0);
+        const eyes = Number(rngEyes ? rngEyes.value : 0);
+        const pose = Number(rngPose ? rngPose.value : 0);
 
         mgCtx.clearRect(0, 0, w, h);
         mgCtx.fillStyle = '#2d2226';
@@ -1791,11 +2039,9 @@
         const poseShiftX = Math.round(pose * 0.14);
         const smileLift = pose > 10 ? -2 : 0;
 
-        // Torso
         mgCtx.fillStyle = '#58c27d';
         mgCtx.fillRect(54 + poseShiftX, 68, 52, 34);
 
-        // Head + skin retouch blend
         const smoothSkin = skin > 0 ? Math.min(0.45, skin / 110) : 0;
         mgCtx.fillStyle = '#f2c69b';
         mgCtx.fillRect(62 + poseShiftX, 32, 36, 36);
@@ -1804,7 +2050,6 @@
           mgCtx.fillRect(63 + poseShiftX, 33, 34, 34);
         }
 
-        // Eyes + sparkle retouch
         mgCtx.fillStyle = '#261b18';
         mgCtx.fillRect(68 + poseShiftX, 45, 6, 6);
         mgCtx.fillRect(86 + poseShiftX, 45, 6, 6);
@@ -1815,7 +2060,6 @@
           mgCtx.fillRect(87 + poseShiftX, 45, 2, 2);
         }
 
-        // Smile / pose
         mgCtx.fillStyle = '#b8534a';
         mgCtx.fillRect(75 + poseShiftX, 57 + smileLift, 10, 3);
         if (pose > 8) {
@@ -1823,7 +2067,6 @@
           mgCtx.fillRect(85 + poseShiftX, 56 + smileLift, 2, 2);
         }
 
-        // Exposure tint
         if (exp !== 0) {
           mgCtx.fillStyle = exp > 0
             ? `rgba(255,248,210,${Math.min(0.45, exp / 110)})`
@@ -1831,7 +2074,6 @@
           mgCtx.fillRect(0, 0, w, h);
         }
 
-        // Warmth tint
         if (warm !== 0) {
           mgCtx.fillStyle = warm > 0
             ? `rgba(255,140,40,${Math.min(0.35, warm / 140)})`
@@ -1839,7 +2081,6 @@
           mgCtx.fillRect(0, 0, w, h);
         }
 
-        // Contrast border
         if (Math.abs(con) > 5) {
           mgCtx.strokeStyle = con > 0 ? 'rgba(255,255,255,0.45)' : 'rgba(180,180,180,0.25)';
           mgCtx.lineWidth = con > 0 ? 4 : 2;
@@ -1847,13 +2088,15 @@
         }
 
         const acc = computeAccuracy();
-        mgAccuracyEl.textContent = `Точность: ${acc}%`;
-        mgAccuracyEl.style.color = acc >= 80 ? '#58c27d' : acc >= 55 ? '#f5b942' : '#e05252';
+        if (mgAccuracyEl) {
+          mgAccuracyEl.textContent = `Точность: ${acc}%`;
+          mgAccuracyEl.style.color = acc >= 82 ? '#58c27d' : acc >= 60 ? '#f5b942' : '#e05252';
+        }
       }
 
       function stepEditorControl(key, dir) {
         const ctrl = EDITOR_CONTROLS[key];
-        if (!ctrl) return;
+        if (!ctrl || !ctrl.input) return;
         const cur = Number(ctrl.input.value);
         const min = Number(ctrl.input.min);
         const max = Number(ctrl.input.max);
@@ -1874,55 +2117,21 @@
         holdInterval = null;
       }
 
-      document.querySelectorAll('.step-btn').forEach(btn => {
-        const key = btn.dataset.stepTarget;
-        const dir = Number(btn.dataset.stepDir || 1);
-
-        const beginHold = (e) => {
-          e.preventDefault();
-          ensureAudio();
-          stopHoldStepper();
-          stepEditorControl(key, dir);
-          holdTimeout = setTimeout(() => {
-            holdInterval = setInterval(() => {
-              stepEditorControl(key, dir);
-            }, 85);
-          }, 340);
-        };
-
-        btn.addEventListener('pointerdown', beginHold);
-        btn.addEventListener('pointerup', stopHoldStepper);
-        btn.addEventListener('pointerleave', stopHoldStepper);
-        btn.addEventListener('pointercancel', stopHoldStepper);
-      });
-
-      window.addEventListener('pointerup', stopHoldStepper);
-
-      document.getElementById('btnMgAuto').addEventListener('click', () => {
-        if (!mg.active) return;
-        ensureAudio();
-        const jitter = () => Math.floor((Math.random() - 0.5) * 6);
-        for (const key of Object.keys(EDITOR_CONTROLS)) {
-          const targetVal = safeNum(mg.target[key], 0);
-          const clamped = Math.max(-50, Math.min(50, targetVal + jitter()));
-          EDITOR_CONTROLS[key].input.value = String(clamped);
-        }
-        syncEditorLabels();
-        drawMiniGamePreview();
-        playSfx('upgrade');
-      });
-
       function openMiniGame(order) {
+        if (!mgModal) return;
         mg.active = true;
         mg.order = order;
         mg.target = { ...order.target };
 
         for (const key of Object.keys(EDITOR_CONTROLS)) {
-          EDITOR_CONTROLS[key].input.value = '0';
+          const ctrl = EDITOR_CONTROLS[key];
+          if (ctrl && ctrl.input) ctrl.input.value = '0';
         }
         syncEditorLabels();
 
-        mgClientLabel.textContent = `${order.type.icon} ${order.type.name} • Эксп ${mg.target.exp}, Контр ${mg.target.con}, Тепло ${mg.target.warm}, Кожа ${mg.target.skin}, Глаза ${mg.target.eyes}, Поза ${mg.target.pose}`;
+        if (mgClientLabel) {
+          mgClientLabel.textContent = `${order.type.icon} ${order.type.name} • Эксп ${mg.target.exp}, Контр ${mg.target.con}, Тепло ${mg.target.warm}, Кожа ${mg.target.skin}, Глаза ${mg.target.eyes}, Поза ${mg.target.pose}`;
+        }
         drawMiniGamePreview();
         mgModal.classList.add('open');
         playSfx('click');
@@ -1932,66 +2141,46 @@
         stopHoldStepper();
         mg.active = false;
         mg.order = null;
-        mgModal.classList.remove('open');
+        if (mgModal) mgModal.classList.remove('open');
       }
-
-      for (const key of Object.keys(EDITOR_CONTROLS)) {
-        EDITOR_CONTROLS[key].input.addEventListener('input', () => {
-          syncEditorLabels();
-          drawMiniGamePreview();
-        });
-      }
-
-      document.getElementById('btnMgDone').addEventListener('click', () => {
-        if (!mg.active || !mg.order) return;
-        const order = mg.order;
-        const acc = computeAccuracy();
-        let stars = 1;
-        if (acc >= 90) stars = 5;
-        else if (acc >= 78) stars = 4;
-        else if (acc >= 62) stars = 3;
-        else if (acc >= 45) stars = 2;
-
-        const bonusMult = 0.85 + (acc / 100) * 0.55;
-        closeMiniGame();
-        completeOrder(order, stars, bonusMult);
-      });
-
-      document.getElementById('btnMgSkip').addEventListener('click', () => {
-        if (!mg.active || !mg.order) return;
-        const order = mg.order;
-        closeMiniGame();
-        completeOrder(order, 2, 0.78);
-      });
 
       /* ==========================================================
          PROMO CODES (ONE-TIME PER CODE)
          ========================================================== */
       function openPromoModal() {
-        promoInput.value = '';
-        promoMsg.textContent = '';
-        promoMsg.style.color = '#f5b942';
+        if (!promoModal) return;
+        if (promoInput) promoInput.value = '';
+        if (promoMsg) {
+          promoMsg.textContent = '';
+          promoMsg.style.color = '#f5b942';
+        }
         promoModal.classList.add('open');
-        setTimeout(() => promoInput.focus(), 40);
+        setTimeout(() => {
+          try { if (promoInput) promoInput.focus(); } catch {}
+        }, 40);
         playSfx('click');
       }
 
       function closePromoModal() {
-        promoModal.classList.remove('open');
+        if (promoModal) promoModal.classList.remove('open');
       }
 
       function applyPromoCode() {
-        const entered = promoInput.value.trim().toLowerCase().replace(/\s+/g, ' ');
+        const entered = promoInput ? promoInput.value.trim().toLowerCase().replace(/\s+/g, ' ') : '';
         if (!entered) {
-          promoMsg.textContent = 'Введите промокод!';
-          promoMsg.style.color = '#e05252';
+          if (promoMsg) {
+            promoMsg.textContent = 'Введите промокод!';
+            promoMsg.style.color = '#e05252';
+          }
           playSfx('error');
           return;
         }
 
         if (!Object.prototype.hasOwnProperty.call(PROMO_CODES, entered)) {
-          promoMsg.textContent = 'Неверный промокод!';
-          promoMsg.style.color = '#e05252';
+          if (promoMsg) {
+            promoMsg.textContent = 'Неверный промокод!';
+            promoMsg.style.color = '#e05252';
+          }
           playSfx('error');
           return;
         }
@@ -2001,8 +2190,10 @@
         }
 
         if (state.usedPromos.includes(entered)) {
-          promoMsg.textContent = 'Промокод уже активирован!';
-          promoMsg.style.color = '#f5b942';
+          if (promoMsg) {
+            promoMsg.textContent = 'Промокод уже активирован!';
+            promoMsg.style.color = '#f5b942';
+          }
           playSfx('error');
           return;
         }
@@ -2016,17 +2207,13 @@
         playSfx('upgrade');
         saveState();
         renderAll();
-        promoMsg.textContent = `Активировано! +${formatMoney(reward)}`;
-        promoMsg.style.color = '#58c27d';
+        if (promoMsg) {
+          promoMsg.textContent = `Активировано! +${formatMoney(reward)}`;
+          promoMsg.style.color = '#58c27d';
+        }
         showToast(`🎁 +${formatMoney(reward)}`);
         setTimeout(closePromoModal, 700);
       }
-
-      document.getElementById('btnPromoApply').addEventListener('click', applyPromoCode);
-      document.getElementById('btnPromoClose').addEventListener('click', closePromoModal);
-      promoInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') applyPromoCode();
-      });
 
       /* ==========================================================
          2D PIXEL STUDIO CANVAS RENDERER (480x300)
@@ -2037,6 +2224,7 @@
       }
 
       function renderStudioScene(targetCtx, includeInteractiveExtras) {
+        if (!targetCtx || !targetCtx.canvas) return;
         const w = targetCtx.canvas.width;
         const h = targetCtx.canvas.height;
         const bg = BACKGROUNDS.find(b => b.id === state.activeBg) || BACKGROUNDS[0];
@@ -2044,13 +2232,11 @@
 
         targetCtx.clearRect(0, 0, w, h);
 
-        // Wall + vertical stripes
         drawPixelRect(targetCtx, 0, 0, w, 195, bg.wall);
         for (let x = 0; x < w; x += 24) {
           drawPixelRect(targetCtx, x, 0, 2, 195, bg.wall2);
         }
 
-        // Room expansion wall details
         if (roomLvl >= 1) {
           drawPixelRect(targetCtx, 0, 184, w, 11, '#3b2822');
           drawPixelRect(targetCtx, 0, 184, w, 2, 'rgba(255,255,255,0.14)');
@@ -2072,7 +2258,6 @@
           drawPixelRect(targetCtx, 308, 38, 8, 146, '#6e212c');
         }
 
-        // Loft bricks
         if (bg.id === 'loft') {
           for (let y = 16; y < 180; y += 16) {
             for (let x = (y % 32 === 0 ? 8 : 20); x < w - 20; x += 44) {
@@ -2081,7 +2266,6 @@
           }
         }
 
-        // Window with day/night cycle
         const nightFactor = 0.5 - 0.5 * Math.cos(dayTime * Math.PI * 2);
         const skyColor = nightFactor > 0.55 ? '#161b38' : '#7ec8eb';
         drawPixelRect(targetCtx, 330, 28, 96, 76, '#2b1d19');
@@ -2096,7 +2280,6 @@
         drawPixelRect(targetCtx, 376, 34, 4, 64, '#2b1d19');
         drawPixelRect(targetCtx, 336, 64, 84, 4, '#2b1d19');
 
-        // Decor: Neon sign
         if (safeNum(state.upgrades.neonSign, 0) > 0) {
           const pulse = 0.75 + 0.25 * Math.sin(animTime * 5);
           drawPixelRect(targetCtx, 186, 82, 126, 28, '#191124');
@@ -2105,7 +2288,6 @@
           targetCtx.fillText('RAW STUDIO', 195, 99);
         }
 
-        // Decor: RGB tubes
         if (safeNum(state.upgrades.rgbTubes, 0) > 0) {
           const shift = Math.floor(animTime * 40) % 360;
           targetCtx.fillStyle = `hsl(${shift}, 90%, 60%)`;
@@ -2114,13 +2296,11 @@
           targetCtx.fillRect(38, 36, 8, 96);
         }
 
-        // Floor
         drawPixelRect(targetCtx, 0, 195, w, h - 195, bg.floor);
         for (let y = 195; y < h; y += 16) {
           drawPixelRect(targetCtx, 0, y, w, 2, bg.floor2);
         }
 
-        // Room expansion floor rug & sofa
         if (roomLvl >= 1) {
           drawPixelRect(targetCtx, 170, 212, 175, 42, '#7d3a3a');
           drawPixelRect(targetCtx, 174, 216, 167, 34, '#a64d4d');
@@ -2130,7 +2310,6 @@
           drawPixelRect(targetCtx, 22, 206, 64, 12, '#4d6f96');
         }
 
-        // Decor: Plant
         if (safeNum(state.upgrades.plant, 0) > 0) {
           drawPixelRect(targetCtx, 434, 168, 26, 28, '#a64d32');
           drawPixelRect(targetCtx, 431, 164, 32, 6, '#bd5b3d');
@@ -2233,6 +2412,7 @@
          SCALED CANVAS POINTER & TOUCH INTERACTION
          ========================================================== */
       function getCanvasCoords(evt) {
+        if (!canvas) return { x: 0, y: 0 };
         const rect = canvas.getBoundingClientRect();
         if (!rect.width || !rect.height) return { x: 0, y: 0 };
         const scaleX = canvas.width / rect.width;
@@ -2263,7 +2443,7 @@
         if (hitClient) {
           const order = orders.find(o => o.id === hitClient.orderId);
           if (order) {
-            const quickBonus = 300 * Math.max(1, state.level);
+            const quickBonus = 140 * Math.max(1, state.level);
             state.money += quickBonus;
             spawnFloatingText(pt.x, pt.y - 12, `+${formatMoney(quickBonus)}`, '#f5b942');
             startOrderShot(order.id);
@@ -2271,55 +2451,40 @@
         }
       }
 
-      canvas.addEventListener('pointermove', (evt) => {
-        const pt = getCanvasCoords(evt);
-        const overPhotog = isInsideRect(pt, photogHitbox);
-        const overClient = clientHitboxes.some(c => isInsideRect(pt, c));
-        canvas.style.cursor = overPhotog || overClient ? 'pointer' : 'default';
-      });
-
-      canvas.addEventListener('touchstart', (evt) => {
-        suppressNextClickAfterTap = true;
-        handleCanvasPress(evt);
-      }, { passive: true });
-
-      canvas.addEventListener('click', (evt) => {
-        if (suppressNextClickAfterTap) {
-          suppressNextClickAfterTap = false;
-          return;
-        }
-        handleCanvasPress(evt);
-      });
-
       /* ==========================================================
          UI RENDERERS
          ========================================================== */
       function renderHud() {
         const needed = getXpNeeded(state.level);
         const xpPct = Math.max(0, Math.min(100, (state.xp / needed) * 100));
+        const diff = getDifficultyPressure();
 
-        hudLevel.textContent = `УР. ${state.level}`;
-        xpFill.style.width = `${xpPct}%`;
-        hudXpText.textContent = `${Math.floor(state.xp)}/${needed}`;
-        hudMoney.textContent = formatMoney(state.money);
-        hudStars.textContent = String(Math.floor(safeNum(state.stars, 0)));
-        hudCombo.textContent = getComboMultiplier().toFixed(1);
+        if (hudLevel) hudLevel.textContent = `УР. ${state.level}`;
+        if (xpFill) xpFill.style.width = `${xpPct}%`;
+        if (hudXpText) hudXpText.textContent = `${Math.floor(state.xp)}/${needed}`;
+        if (hudMoney) hudMoney.textContent = formatMoney(state.money);
+        if (hudStars) hudStars.textContent = String(Math.floor(safeNum(state.stars, 0)));
+        if (hudCombo) hudCombo.textContent = getComboMultiplier().toFixed(1);
+        if (hudDiff) hudDiff.textContent = `СЛОЖНОСТЬ: ${diff.label}`;
 
         const pct = getUpgradeProgressPercent(state);
-        upgradeFill.style.width = `${pct}%`;
-        upgradePctText.textContent = `${pct}%`;
+        if (upgradeFill) upgradeFill.style.width = `${pct}%`;
+        if (upgradePctText) upgradePctText.textContent = `${pct}%`;
 
-        idleRateEl.textContent = `+${formatMoney(getIdleRate())}/с`;
-        btnToggleEdit.textContent = state.editEnabled ? '🎚 РЕДАКТОР: ВКЛ' : '🎚 РЕДАКТОР: ВЫКЛ';
-        btnMute.textContent = state.muted ? '🔇' : '🔊';
+        if (activeSlotLabel) activeSlotLabel.textContent = `СЛОТ: ${(state.slotName || DEFAULT_SLOT_NAME).toUpperCase()}`;
+        if (btnToggleEdit) btnToggleEdit.textContent = state.editEnabled ? '🎚 РЕДАКТОР: ВКЛ' : '🎚 РЕДАКТОР: ВЫКЛ';
+        if (btnMute) btnMute.textContent = state.muted ? '🔇' : '🔊';
+        if (btnMuteStart) btnMuteStart.textContent = state.muted ? '🔇' : '🔊';
       }
 
       function renderBackgrounds() {
+        if (!bgSelectorEl) return;
         bgSelectorEl.innerHTML = '';
         for (const bg of BACKGROUNDS) {
           const unlocked = state.unlockedBgs.includes(bg.id);
           const active = state.activeBg === bg.id;
           const btn = document.createElement('button');
+          btn.type = 'button';
           btn.className = `bg-chip ${active ? 'active' : ''}`;
           btn.textContent = unlocked ? bg.name : `${bg.name} (${formatMoney(bg.price)})`;
           btn.disabled = !unlocked && state.money < bg.price;
@@ -2345,6 +2510,7 @@
       }
 
       function renderOrders() {
+        if (!orderCountEl || !ordersListEl) return;
         orderCountEl.textContent = `${orders.length}/${MAX_ORDERS}`;
         ordersListEl.innerHTML = '';
 
@@ -2371,6 +2537,7 @@
           bar.appendChild(fill);
 
           const shootBtn = document.createElement('button');
+          shootBtn.type = 'button';
           shootBtn.className = 'pixel-btn btn-shoot';
           shootBtn.textContent = '📷 СНЯТЬ';
           shootBtn.addEventListener('click', () => startOrderShot(order.id));
@@ -2385,6 +2552,7 @@
           tabBtn.classList.toggle('active', tabBtn.dataset.tab === currentTab);
         });
 
+        if (!shopListEl) return;
         shopListEl.innerHTML = '';
         const items = SHOP_ITEMS.filter(i => i.tab === currentTab);
 
@@ -2406,6 +2574,7 @@
           `;
 
           const buyBtn = document.createElement('button');
+          buyBtn.type = 'button';
           buyBtn.className = 'pixel-btn btn-buy';
           buyBtn.textContent = isMax ? 'МАКС' : formatMoney(cost);
           buyBtn.disabled = !canAfford;
@@ -2437,101 +2606,24 @@
       }
 
       /* ==========================================================
-         CONTROLS & MODAL DISMISSALS
-         ========================================================== */
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentTab = btn.dataset.tab;
-          playSfx('click');
-          renderShop();
-        });
-      });
-
-      btnToggleEdit.addEventListener('click', () => {
-        state.editEnabled = !state.editEnabled;
-        playSfx('click');
-        saveState();
-        renderHud();
-      });
-
-      btnMute.addEventListener('click', () => {
-        state.muted = !state.muted;
-        if (!state.muted) ensureAudio();
-        playSfx('click');
-        saveState();
-        renderHud();
-      });
-
-      document.getElementById('btnReset').addEventListener('click', () => {
-        resetModal.classList.add('open');
-        playSfx('click');
-      });
-
-      document.getElementById('btnResetNo').addEventListener('click', () => {
-        resetModal.classList.remove('open');
-      });
-
-      document.getElementById('btnResetYes').addEventListener('click', () => {
-        resetModal.classList.remove('open');
-        try {
-          localStorage.removeItem(SAVE_KEY);
-        } catch {}
-        state = cloneDefaultState();
-        orders = [];
-        activeEvent = null;
-        eventBanner.classList.remove('active');
-        ensureInitialOrders();
-        playSfx('click');
-        showToast('Прогресс сброшен!');
-        renderAll();
-      });
-
-      [creatorModal, mgModal, promoModal, resetModal].forEach(backdrop => {
-        backdrop.addEventListener('click', (e) => {
-          if (e.target === backdrop) {
-            if (backdrop === mgModal) closeMiniGame();
-            else backdrop.classList.remove('open');
-          }
-        });
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          if (mg.active) closeMiniGame();
-          creatorModal.classList.remove('open');
-          promoModal.classList.remove('open');
-          resetModal.classList.remove('open');
-        }
-      });
-
-      /* ==========================================================
-         CLAMPED GAME LOOP (<= 0.1s DELTA-TIME)
+         CLAMPED GAME LOOP (<= 0.1s DELTA-TIME, ZERO PASSIVE GAIN)
          ========================================================== */
       function update(dt) {
         animTime += dt;
         dayTime = (dayTime + dt * 0.012) % 1;
         flashAlpha = Math.max(0, flashAlpha - dt * 1.9);
 
-        // Passive staff income
-        const rate = getIdleRate();
-        if (rate > 0) {
-          idleAccum += rate * dt;
-          if (idleAccum >= 1) {
-            const whole = Math.floor(idleAccum);
-            idleAccum -= whole;
-            state.money += whole;
-            hudMoney.textContent = formatMoney(state.money);
-          }
+        if (inStartScreen) {
+          return;
         }
 
-        // Random studio events
         if (activeEvent) {
           activeEvent.remaining -= dt;
-          eventTimer.textContent = `${Math.max(0, Math.ceil(activeEvent.remaining))}с`;
+          if (eventTimer) eventTimer.textContent = `${Math.max(0, Math.ceil(activeEvent.remaining))}с`;
           if (activeEvent.remaining <= 0) {
             activeEvent = null;
-            eventBanner.classList.remove('active');
-            eventCooldown = 28;
+            if (eventBanner) eventBanner.classList.remove('active');
+            eventCooldown = 30;
             renderHud();
           }
         } else {
@@ -2539,17 +2631,17 @@
           if (eventCooldown <= 0) {
             const pick = RANDOM_EVENTS[Math.floor(Math.random() * RANDOM_EVENTS.length)];
             activeEvent = { ...pick, remaining: pick.duration };
-            eventText.textContent = pick.text;
-            eventTimer.textContent = `${pick.duration}с`;
-            eventBanner.classList.add('active');
+            if (eventText) eventText.textContent = pick.text;
+            if (eventTimer) eventTimer.textContent = `${pick.duration}с`;
+            if (eventBanner) eventBanner.classList.add('active');
             showToast(pick.text);
             renderHud();
           }
         }
 
-        // Orders patience & spawning
+        const diff = getDifficultyPressure();
         const marketingLvl = safeNum(state.upgrades.marketing, 0);
-        const speedMult = (activeEvent && activeEvent.id === 'rush' ? 1.55 : 1) * (1 + marketingLvl * 0.1);
+        const speedMult = (activeEvent && activeEvent.id === 'rush' ? 1.35 : 1) * (1 + marketingLvl * 0.07) * (1 + diff.pressure * 0.25);
 
         let ordersChanged = false;
         for (let i = orders.length - 1; i >= 0; i--) {
@@ -2558,8 +2650,13 @@
             const missed = orders[i];
             orders.splice(i, 1);
             state.combo = 0;
+            if (diff.pressure > 0.25 && state.money > 0) {
+              const penalty = Math.min(state.money, Math.floor(120 * diff.comboLossMultiplier));
+              state.money = Math.max(0, state.money - penalty);
+              spawnFloatingText(280, 136, `-${formatMoney(penalty)}`, '#e05252');
+            }
             ordersChanged = true;
-            spawnFloatingText(280, 120, `${missed.type.name} ушёл!`, '#e05252');
+            spawnFloatingText(280, 118, `${missed.type.name} ушёл!`, '#e05252');
           }
         }
 
@@ -2567,7 +2664,7 @@
           orderSpawnTimer -= dt * speedMult;
           if (orderSpawnTimer <= 0) {
             orders.push(createOrder());
-            orderSpawnTimer = Math.max(1.4, 3.2 - marketingLvl * 0.2);
+            orderSpawnTimer = Math.max(1.5, 3.2 - marketingLvl * 0.15);
             ordersChanged = true;
           }
         }
@@ -2575,7 +2672,7 @@
         if (ordersChanged) {
           renderOrders();
           renderHud();
-        } else {
+        } else if (ordersListEl) {
           const fills = ordersListEl.querySelectorAll('.patience-fill');
           const metas = ordersListEl.querySelectorAll('.order-meta');
           orders.forEach((o, idx) => {
@@ -2590,7 +2687,6 @@
           });
         }
 
-        // Particles & flash sparks
         for (let i = particles.length - 1; i >= 0; i--) {
           particles[i].y += particles[i].vy * dt;
           particles[i].life -= dt;
@@ -2608,22 +2704,308 @@
       }
 
       function loop(now) {
-        const dt = Math.min(0.1, Math.max(0, (now - lastFrameTime) / 1000));
-        lastFrameTime = now;
-        update(dt);
-        drawStudio();
-        requestAnimationFrame(loop);
+        try {
+          const safeNow = typeof now === 'number' && Number.isFinite(now) ? now : performance.now();
+          const dt = Math.min(0.1, Math.max(0, (safeNow - lastFrameTime) / 1000));
+          lastFrameTime = safeNow;
+          update(dt);
+          drawStudio();
+        } catch (err) {
+          console.warn('Ошибка кадра игры:', err);
+        }
+        rafId = requestAnimationFrame(loop);
       }
 
-      // Auto-save on interval and lifecycle exit
-      setInterval(saveState, 10000);
-      window.addEventListener('pagehide', saveState);
-      window.addEventListener('beforeunload', saveState);
+      /* ==========================================================
+         SMOOTH DOM INITIALIZATION & EVENT WIRING
+         ========================================================== */
+      function initGame() {
+        if (appInitialized) return;
+        appInitialized = true;
 
-      ensureInitialOrders();
-      renderAll();
-      drawStudio();
-      requestAnimationFrame(loop);
+        try {
+          document.getElementById('btnPlayStart')?.addEventListener('click', () => {
+            ensureAudio();
+            playSfx('click');
+            setStartScreenVisible(false);
+          });
+
+          document.getElementById('btnMenu')?.addEventListener('click', () => {
+            ensureAudio();
+            playSfx('click');
+            setStartScreenVisible(true);
+          });
+
+          document.getElementById('btnCreator')?.addEventListener('click', () => {
+            ensureAudio();
+            playSfx('click');
+            creatorModal?.classList.add('open');
+          });
+
+          document.getElementById('btnCloseCreator')?.addEventListener('click', () => {
+            creatorModal?.classList.remove('open');
+          });
+
+          document.getElementById('btnPromosStart')?.addEventListener('click', () => {
+            ensureAudio();
+            openPromoModal();
+          });
+
+          document.getElementById('btnSavesStart')?.addEventListener('click', () => {
+            ensureAudio();
+            openSavesModal();
+          });
+
+          document.getElementById('btnSavesHud')?.addEventListener('click', () => {
+            ensureAudio();
+            openSavesModal();
+          });
+
+          document.getElementById('btnCloseSaves')?.addEventListener('click', closeSavesModal);
+
+          document.getElementById('btnSaveNamed')?.addEventListener('click', () => {
+            ensureAudio();
+            const chosenName = saveNameInput ? saveNameInput.value.trim().slice(0, 24) : '';
+            if (!chosenName) {
+              if (saveMsg) {
+                saveMsg.textContent = 'Введите имя сохранения!';
+                saveMsg.style.color = '#e05252';
+              }
+              playSfx('error');
+              return;
+            }
+            saveState(chosenName);
+            if (saveMsg) {
+              saveMsg.textContent = `Сохранено под именем «${chosenName}»!`;
+              saveMsg.style.color = '#58c27d';
+            }
+            playSfx('upgrade');
+            showToast(`💾 Сохранено: «${chosenName}»`);
+            renderHud();
+            renderSavesList();
+          });
+
+          document.getElementById('btnLoadNamed')?.addEventListener('click', () => {
+            ensureAudio();
+            const chosenName = saveNameInput ? saveNameInput.value.trim().slice(0, 24) : '';
+            if (!chosenName) {
+              if (saveMsg) {
+                saveMsg.textContent = 'Введите имя сохранения для загрузки!';
+                saveMsg.style.color = '#e05252';
+              }
+              playSfx('error');
+              return;
+            }
+            const map = readNamedSavesMap();
+            if (!Object.prototype.hasOwnProperty.call(map, chosenName)) {
+              if (saveMsg) {
+                saveMsg.textContent = `Сохранение «${chosenName}» не найдено!`;
+                saveMsg.style.color = '#e05252';
+              }
+              playSfx('error');
+              return;
+            }
+            state = sanitizeGameState(map[chosenName], chosenName);
+            state.slotName = chosenName;
+            try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch {}
+            orders = [];
+            ensureInitialOrders();
+            if (saveMsg) {
+              saveMsg.textContent = `Загружено «${chosenName}»!`;
+              saveMsg.style.color = '#58c27d';
+            }
+            playSfx('upgrade');
+            showToast(`📁 Загружено: «${chosenName}»`);
+            renderAll();
+            renderSavesList();
+          });
+
+          navStudio?.addEventListener('click', () => {
+            ensureAudio();
+            playSfx('click');
+            setMobileView('studio');
+          });
+
+          navShop?.addEventListener('click', () => {
+            ensureAudio();
+            playSfx('click');
+            setMobileView('shop');
+          });
+
+          document.querySelectorAll('.step-btn').forEach(btn => {
+            const key = btn.dataset.stepTarget;
+            const dir = Number(btn.dataset.stepDir || 1);
+
+            const beginHold = (e) => {
+              e.preventDefault();
+              ensureAudio();
+              stopHoldStepper();
+              stepEditorControl(key, dir);
+              holdTimeout = setTimeout(() => {
+                holdInterval = setInterval(() => {
+                  stepEditorControl(key, dir);
+                }, 85);
+              }, 340);
+            };
+
+            btn.addEventListener('pointerdown', beginHold);
+            btn.addEventListener('pointerup', stopHoldStepper);
+            btn.addEventListener('pointerleave', stopHoldStepper);
+            btn.addEventListener('pointercancel', stopHoldStepper);
+          });
+
+          window.addEventListener('pointerup', stopHoldStepper);
+
+          for (const key of Object.keys(EDITOR_CONTROLS)) {
+            const ctrl = EDITOR_CONTROLS[key];
+            ctrl?.input?.addEventListener('input', () => {
+              syncEditorLabels();
+              drawMiniGamePreview();
+            });
+          }
+
+          document.getElementById('btnMgDone')?.addEventListener('click', () => {
+            if (!mg.active || !mg.order) return;
+            const order = mg.order;
+            const acc = computeAccuracy();
+            let stars = 1;
+            if (acc >= 90) stars = 5;
+            else if (acc >= 78) stars = 4;
+            else if (acc >= 64) stars = 3;
+            else if (acc >= 48) stars = 2;
+
+            const bonusMult = 0.8 + (acc / 100) * 0.5;
+            closeMiniGame();
+            completeOrder(order, stars, bonusMult);
+          });
+
+          document.getElementById('btnMgSkip')?.addEventListener('click', () => {
+            if (!mg.active || !mg.order) return;
+            const order = mg.order;
+            closeMiniGame();
+            completeOrder(order, 2, 0.72);
+          });
+
+          document.getElementById('btnPromoApply')?.addEventListener('click', applyPromoCode);
+          document.getElementById('btnPromoClose')?.addEventListener('click', closePromoModal);
+          promoInput?.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') applyPromoCode();
+          });
+
+          canvas?.addEventListener('pointermove', (evt) => {
+            const pt = getCanvasCoords(evt);
+            const overPhotog = isInsideRect(pt, photogHitbox);
+            const overClient = clientHitboxes.some(c => isInsideRect(pt, c));
+            canvas.style.cursor = overPhotog || overClient ? 'pointer' : 'default';
+          });
+
+          canvas?.addEventListener('touchstart', (evt) => {
+            suppressNextClickAfterTap = true;
+            handleCanvasPress(evt);
+          }, { passive: true });
+
+          canvas?.addEventListener('click', (evt) => {
+            if (suppressNextClickAfterTap) {
+              suppressNextClickAfterTap = false;
+              return;
+            }
+            handleCanvasPress(evt);
+          });
+
+          document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+              currentTab = btn.dataset.tab || 'gear';
+              playSfx('click');
+              renderShop();
+            });
+          });
+
+          btnToggleEdit?.addEventListener('click', () => {
+            state.editEnabled = !state.editEnabled;
+            playSfx('click');
+            saveState();
+            renderHud();
+          });
+
+          const handleMuteToggle = () => {
+            state.muted = !state.muted;
+            if (!state.muted) ensureAudio();
+            playSfx('click');
+            saveState();
+            renderHud();
+          };
+          btnMute?.addEventListener('click', handleMuteToggle);
+          btnMuteStart?.addEventListener('click', handleMuteToggle);
+
+          document.getElementById('btnReset')?.addEventListener('click', () => {
+            resetModal?.classList.add('open');
+            playSfx('click');
+          });
+
+          document.getElementById('btnResetNo')?.addEventListener('click', () => {
+            resetModal?.classList.remove('open');
+          });
+
+          document.getElementById('btnResetYes')?.addEventListener('click', () => {
+            resetModal?.classList.remove('open');
+            try { localStorage.removeItem(SAVE_KEY); } catch {}
+            state = cloneDefaultState();
+            orders = [];
+            activeEvent = null;
+            if (eventBanner) eventBanner.classList.remove('active');
+            ensureInitialOrders();
+            playSfx('click');
+            showToast('Прогресс сброшен!');
+            renderAll();
+          });
+
+          [creatorModal, mgModal, savesModal, promoModal, resetModal].forEach(backdrop => {
+            backdrop?.addEventListener('click', (e) => {
+              if (e.target === backdrop) {
+                if (backdrop === mgModal) closeMiniGame();
+                else backdrop.classList.remove('open');
+              }
+            });
+          });
+
+          document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+              if (mg.active) closeMiniGame();
+              creatorModal?.classList.remove('open');
+              savesModal?.classList.remove('open');
+              promoModal?.classList.remove('open');
+              resetModal?.classList.remove('open');
+            }
+          });
+
+          setInterval(() => {
+            try { saveState(); } catch {}
+          }, 12000);
+
+          window.addEventListener('pagehide', () => {
+            try { saveState(); } catch {}
+          });
+
+          window.addEventListener('beforeunload', () => {
+            try { saveState(); } catch {}
+          });
+
+          ensureInitialOrders();
+          renderAll();
+          drawStudio();
+          lastFrameTime = performance.now();
+          if (rafId !== null) cancelAnimationFrame(rafId);
+          rafId = requestAnimationFrame(loop);
+        } catch (err) {
+          console.error('Ошибка запуска игры:', err);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initGame, { once: true });
+      } else {
+        initGame();
+      }
     })();
   </script>
 </body>
