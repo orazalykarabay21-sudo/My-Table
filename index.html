@@ -57,6 +57,10 @@
       font-family: var(--font-pixel);
       font-size: 8px;
       padding: 8px 10px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
       border: 3px solid var(--border-dark);
       color: var(--text-main);
@@ -66,6 +70,7 @@
         inset -2px -2px 0 rgba(0,0,0,0.35),
         0 3px 0 var(--border-dark);
       transition: transform 0.06s ease, filter 0.1s ease;
+      touch-action: manipulation;
     }
 
     .pixel-btn:hover:not(:disabled) {
@@ -84,12 +89,45 @@
       cursor: not-allowed;
     }
 
+    /* MOBILE SWITCHER BAR */
+    .mobile-nav {
+      display: none;
+      position: sticky;
+      bottom: 0;
+      z-index: 60;
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+      background: rgba(22, 16, 14, 0.96);
+      border-top: 3px solid var(--border-dark);
+      gap: 8px;
+    }
+
+    .mobile-nav-btn {
+      flex: 1;
+      min-height: 44px;
+      font-family: var(--font-pixel);
+      font-size: 8px;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border: 3px solid var(--border-dark);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .mobile-nav-btn.active {
+      background: var(--accent-gold);
+      color: #16100e;
+    }
+
     /* APP LAYOUT */
     .app-wrap {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 10px;
-      min-height: 100vh;
+      padding:
+        max(10px, env(safe-area-inset-top, 10px))
+        max(10px, env(safe-area-inset-right, 10px))
+        max(10px, env(safe-area-inset-bottom, 10px))
+        max(10px, env(safe-area-inset-left, 10px));
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -304,11 +342,13 @@
     .bg-chip {
       font-family: var(--font-pixel);
       font-size: 7px;
-      padding: 5px 7px;
+      padding: 6px 8px;
+      min-height: 32px;
       border: 2px solid var(--border-dark);
       background: #2f221e;
       color: var(--text-muted);
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .bg-chip.active {
@@ -388,6 +428,7 @@
     .btn-shoot {
       background: #2f7d4d;
       width: 100%;
+      min-height: 44px;
     }
 
     /* SHOP PANEL */
@@ -407,11 +448,13 @@
     .tab-btn {
       font-family: var(--font-pixel);
       font-size: 7px;
-      padding: 7px 4px;
+      padding: 8px 4px;
+      min-height: 40px;
       background: #1e1513;
       color: var(--text-muted);
       border: 3px solid var(--border-dark);
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .tab-btn.active {
@@ -425,6 +468,7 @@
       gap: 7px;
       max-height: 520px;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       padding-right: 2px;
     }
 
@@ -464,6 +508,7 @@
     .btn-buy {
       background: #4e6f2e;
       min-width: 104px;
+      min-height: 44px;
       text-align: center;
       font-size: 7px;
     }
@@ -472,11 +517,17 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(10, 6, 5, 0.78);
+      background: rgba(10, 6, 5, 0.82);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 12px;
+      padding:
+        max(12px, env(safe-area-inset-top, 12px))
+        max(12px, env(safe-area-inset-right, 12px))
+        max(12px, env(safe-area-inset-bottom, 12px))
+        max(12px, env(safe-area-inset-left, 12px));
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       z-index: 100;
     }
 
@@ -487,6 +538,9 @@
     .minigame-modal {
       width: 100%;
       max-width: 440px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       padding: 14px;
       display: flex;
       flex-direction: column;
@@ -496,6 +550,9 @@
     .confirm-modal {
       width: 100%;
       max-width: 340px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       padding: 14px;
       display: flex;
       flex-direction: column;
@@ -553,18 +610,19 @@
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 12px;
+      height: 16px;
       background: #140d0b;
       border: 2px solid var(--border-dark);
       outline: none;
       cursor: pointer;
+      touch-action: pan-x;
     }
 
     input[type="range"].pixel-range::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 16px;
-      height: 18px;
+      width: 22px;
+      height: 24px;
       background: var(--accent-gold);
       border: 2px solid var(--border-dark);
       cursor: pointer;
@@ -578,11 +636,13 @@
     .btn-mg-lock {
       flex: 1;
       background: #2f7d4d;
+      min-height: 44px;
     }
 
     .btn-mg-skip {
       flex: 1;
       background: #6b3d35;
+      min-height: 44px;
     }
 
     /* ACHIEVEMENTS */
@@ -592,6 +652,7 @@
       gap: 6px;
       max-height: 300px;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     .ach-item {
@@ -613,8 +674,9 @@
     /* PROMO INPUT */
     .pixel-input {
       font-family: var(--font-pixel);
-      font-size: 9px;
+      font-size: 16px;
       padding: 10px;
+      min-height: 44px;
       background: #140f0e;
       color: var(--accent-gold);
       border: 3px solid var(--border-dark);
@@ -622,6 +684,7 @@
       width: 100%;
       text-align: center;
       user-select: text;
+      -webkit-user-select: text;
     }
 
     .pixel-input:focus {
@@ -631,7 +694,7 @@
     /* TOAST */
     .toast {
       position: fixed;
-      bottom: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
       left: 50%;
       transform: translateX(-50%) translateY(20px);
       background: #241815;
@@ -652,16 +715,55 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* RESPONSIVE */
+    /* RESPONSIVE & MOBILE PHONE PORT */
     @media (max-width: 860px) {
+      .app-wrap {
+        padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+        gap: 8px;
+      }
+      .mobile-nav {
+        display: flex;
+      }
       .main-grid {
         grid-template-columns: 1fr;
+      }
+      .main-grid.mobile-view-studio .shop-panel {
+        display: none;
+      }
+      .main-grid.mobile-view-shop .studio-panel {
+        display: none;
       }
       .shop-list {
         max-height: none;
       }
+      .hud {
+        padding: 8px 10px;
+      }
       .hud-title {
-        font-size: 10px;
+        font-size: 9px;
+      }
+      .hud-actions .pixel-btn {
+        min-height: 40px;
+        padding: 6px 8px;
+      }
+      .orders-list {
+        grid-template-columns: 1fr;
+      }
+      .toast {
+        bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    @media (max-width: 420px) {
+      .xp-bar {
+        width: 76px;
+      }
+      .stat-pill {
+        font-size: 7px;
+        padding: 5px 6px;
+      }
+      .mg-actions {
+        flex-direction: column;
       }
     }
   </style>
@@ -713,7 +815,7 @@
     </div>
 
     <!-- MAIN CONTENT -->
-    <main class="main-grid">
+    <main class="main-grid mobile-view-studio" id="mainGrid">
       <!-- LEFT: STUDIO + ORDERS -->
       <section class="studio-panel pixel-box">
         <div class="canvas-container">
@@ -752,6 +854,12 @@
       </aside>
     </main>
   </div>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Навигация по экранам">
+    <button type="button" class="mobile-nav-btn active" id="navStudio">📸 СТУДИЯ</button>
+    <button type="button" class="mobile-nav-btn" id="navShop">🛒 МАГАЗИН</button>
+  </nav>
 
   <!-- PHOTO EDITING MINI-GAME MODAL -->
   <div class="modal-backdrop" id="mgModal">
@@ -842,11 +950,9 @@
       const MAX_ORDERS = 3;
       const TOTAL_UPGRADES_COST = 5555555;
       const STUDIO_GOAL = 10000000;
-      const PROMO_CODE = 'малика топ 1';
-      const PROMO_CODE = 'Арай топ 1';
-      const PROMO_CODE = 'Дин Винчестер топ 1';
+      const PROMO_CODE = 'малика топ';
       const PROMO_REWARD = 500000;
-a
+
       const BACKGROUNDS = [
         { id: 'gray', name: 'Серый', price: 0, wall: '#5e5552', wall2: '#4f4744', floor: '#8a6b52', floor2: '#785a43' },
         { id: 'neon', name: 'Неон', price: 4500, wall: '#281d3d', wall2: '#1f1530', floor: '#2b2238', floor2: '#21192b' },
@@ -1047,6 +1153,7 @@ a
       let flashSparks = [];
       let photogHitbox = { x: 0, y: 0, w: 0, h: 0 };
       let clientHitboxes = [];
+      let suppressNextClickAfterTap = false;
 
       // Mini-game state
       const mg = {
@@ -1167,6 +1274,29 @@ a
       const promoInput = document.getElementById('promoInput');
       const promoMsg = document.getElementById('promoMsg');
       const resetModal = document.getElementById('resetModal');
+      const mainGrid = document.getElementById('mainGrid');
+      const navStudio = document.getElementById('navStudio');
+      const navShop = document.getElementById('navShop');
+
+      function setMobileView(view) {
+        const isShop = view === 'shop';
+        mainGrid.classList.toggle('mobile-view-shop', isShop);
+        mainGrid.classList.toggle('mobile-view-studio', !isShop);
+        navStudio.classList.toggle('active', !isShop);
+        navShop.classList.toggle('active', isShop);
+      }
+
+      navStudio.addEventListener('click', () => {
+        ensureAudio();
+        playSfx('click');
+        setMobileView('studio');
+      });
+
+      navShop.addEventListener('click', () => {
+        ensureAudio();
+        playSfx('click');
+        setMobileView('shop');
+      });
 
       /* ================= TOAST ================= */
       let toastTimer = null;
@@ -1683,13 +1813,13 @@ a
           ctx.fillRect(0, 0, w, h);
         }
 
-        // Floating texts
+        // Floating text popups
         for (const p of particles) {
           const alpha = Math.max(0, Math.min(1, p.life / p.maxLife));
           ctx.save();
           ctx.globalAlpha = alpha;
           ctx.font = '8px "Press Start 2P", monospace';
-          ctx.fillStyle = '#000000';
+          ctx.fillStyle = '#0e0908';
           ctx.fillText(p.text, Math.round(p.x) + 1, Math.round(p.y) + 1);
           ctx.fillStyle = p.color;
           ctx.fillText(p.text, Math.round(p.x), Math.round(p.y));
@@ -1697,15 +1827,18 @@ a
         }
       }
 
-      /* ================= CANVAS POINTER INTERACTION ================= */
+      /* ================= CANVAS POINTER & TOUCH INTERACTION ================= */
       function getCanvasCoords(evt) {
         const rect = canvas.getBoundingClientRect();
         if (!rect.width || !rect.height) return { x: 0, y: 0 };
         const scaleX = canvas.width / rect.width;
         const scaleY = canvas.height / rect.height;
+        const touchObj = evt.touches && evt.touches[0]
+          ? evt.touches[0]
+          : (evt.changedTouches && evt.changedTouches[0] ? evt.changedTouches[0] : evt);
         return {
-          x: (evt.clientX - rect.left) * scaleX,
-          y: (evt.clientY - rect.top) * scaleY
+          x: (touchObj.clientX - rect.left) * scaleX,
+          y: (touchObj.clientY - rect.top) * scaleY
         };
       }
 
@@ -1713,14 +1846,7 @@ a
         return pt.x >= r.x && pt.x <= r.x + r.w && pt.y >= r.y && pt.y <= r.y + r.h;
       }
 
-      canvas.addEventListener('pointermove', (evt) => {
-        const pt = getCanvasCoords(evt);
-        const overPhotog = isInsideRect(pt, photogHitbox);
-        const overClient = clientHitboxes.some(c => isInsideRect(pt, c));
-        canvas.style.cursor = overPhotog || overClient ? 'pointer' : 'default';
-      });
-
-      canvas.addEventListener('click', (evt) => {
+      function handleCanvasPress(evt) {
         ensureAudio();
         const pt = getCanvasCoords(evt);
 
@@ -1733,13 +1859,32 @@ a
         if (hitClient) {
           const order = orders.find(o => o.id === hitClient.orderId);
           if (order) {
-            // Direct tap on client grants a small quick-flash bonus & opens shot
             const quickBonus = 250 * Math.max(1, state.level);
             state.money += quickBonus;
             spawnFloatingText(pt.x, pt.y - 12, `+${formatMoney(quickBonus)}`, '#f5b942');
             startOrderShot(order.id);
           }
         }
+      }
+
+      canvas.addEventListener('pointermove', (evt) => {
+        const pt = getCanvasCoords(evt);
+        const overPhotog = isInsideRect(pt, photogHitbox);
+        const overClient = clientHitboxes.some(c => isInsideRect(pt, c));
+        canvas.style.cursor = overPhotog || overClient ? 'pointer' : 'default';
+      });
+
+      canvas.addEventListener('touchstart', (evt) => {
+        suppressNextClickAfterTap = true;
+        handleCanvasPress(evt);
+      }, { passive: true });
+
+      canvas.addEventListener('click', (evt) => {
+        if (suppressNextClickAfterTap) {
+          suppressNextClickAfterTap = false;
+          return;
+        }
+        handleCanvasPress(evt);
       });
 
       /* ================= UI RENDERING ================= */
@@ -2099,6 +2244,8 @@ a
 
       // Periodic auto-save
       setInterval(saveState, 10000);
+      window.addEventListener('pagehide', saveState);
+      window.addEventListener('beforeunload', saveState);
 
       ensureInitialOrders();
       checkGoalAndAchievements();
